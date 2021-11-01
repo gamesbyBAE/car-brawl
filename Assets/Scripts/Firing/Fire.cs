@@ -17,22 +17,22 @@ public class Fire : MonoBehaviour
     }
     private void OnEnable()
     {
-        firingStartedEvent.OnVoidEventRaised += StartFiringBullets;
-        firingStoppedEvent.OnVoidEventRaised += StopFiringBullets;
+        firingStartedEvent.OnVoidEventRaised += StartFiring;
+        firingStoppedEvent.OnVoidEventRaised += StopFiring;
     }
     private void OnDisable()
     {
-        firingStartedEvent.OnVoidEventRaised -= StartFiringBullets;
-        firingStoppedEvent.OnVoidEventRaised -= StopFiringBullets;
+        firingStartedEvent.OnVoidEventRaised -= StartFiring;
+        firingStoppedEvent.OnVoidEventRaised -= StopFiring;
     }
 
-    void StartFiringBullets()
+    void StartFiring()
     {
-        coroutine = FireBullets();
+        coroutine = FireCoroutine();
         StartCoroutine(coroutine);
     }
 
-    IEnumerator FireBullets()
+    IEnumerator FireCoroutine()
     {
         while (true)
         {
@@ -40,7 +40,7 @@ public class Fire : MonoBehaviour
             yield return waitTime;
         }
     }
-    void StopFiringBullets()
+    void StopFiring()
     {
         StopCoroutine(coroutine);
     }
