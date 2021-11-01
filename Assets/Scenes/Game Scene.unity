@@ -1385,6 +1385,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1185814069}
+  - component: {fileID: 1185814071}
   - component: {fileID: 1185814070}
   m_Layer: 0
   m_Name: Gun
@@ -1416,7 +1417,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 1185814068}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f27798d61d3490446a6ab6f1667f5e1c, type: 3}
+  m_Script: {fileID: 11500000, guid: 7c4f6a80d4c7d9940a309c17f1abf1b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  firingStartedEvent: {fileID: 11400000, guid: 612eabd1bc5548c4f92f58d0a1989f25, type: 2}
+  firingStoppedEvent: {fileID: 11400000, guid: d4bee629e4f429e49b5e829597808ed6, type: 2}
+--- !u!114 &1185814071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185814068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ac70df3a23d48e44a15c24da1d4d40c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   firingStartedEvent: {fileID: 11400000, guid: f4e090271cb028c4f8e086d0f780d6e7, type: 2}

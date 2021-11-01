@@ -10,5 +10,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 258b8a8dd9140d247bc9111f4420b187, type: 3}
-  m_Name: Firing Stopped Event
+  m_Name: Firing Missile Stopped Event
   m_EditorClassIdentifier: 
