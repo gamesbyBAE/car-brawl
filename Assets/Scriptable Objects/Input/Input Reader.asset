@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: Input Reader
   m_EditorClassIdentifier: 
   stickMovement: {fileID: 11400000, guid: b714b996aece2e64a9c3539497b12e2d, type: 2}
+  firingStartedEvent: {fileID: 11400000, guid: f4e090271cb028c4f8e086d0f780d6e7, type: 2}
+  firingStoppedEvent: {fileID: 11400000, guid: 3ad90abec4c0bdf4eb857395dcf10ba2, type: 2}
