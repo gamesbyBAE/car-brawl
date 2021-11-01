@@ -8,9 +8,16 @@ using UnityEngine.InputSystem;
 [CreateAssetMenu(fileName = "Input Reader", menuName = "Input Reader")]
 public class InputReader : ScriptableObject, MyInputActions.IPlayerActionMapActions
 {
+    [Header("Joystick Event")]
     [SerializeField] Vector2EventChannelSO stickMovement;
-    [SerializeField] VoidEventChannelSO firingStartedEvent;
-    [SerializeField] VoidEventChannelSO firingStoppedEvent;
+
+    [Header("Firing Bullet Events")]
+    [SerializeField] VoidEventChannelSO firingBulletStartedEvent;
+    [SerializeField] VoidEventChannelSO firingBulletStoppedEvent;
+
+    [Header("Firing Missile Events")]
+    [SerializeField] VoidEventChannelSO firingMissileStartedEvent;
+    [SerializeField] VoidEventChannelSO firingMissileStoppedEvent;
 
     MyInputActions inputActions;
     private void OnEnable()
@@ -56,16 +63,23 @@ public class InputReader : ScriptableObject, MyInputActions.IPlayerActionMapActi
     {
         if (context.phase == InputActionPhase.Started)
         {
-            firingStartedEvent.RaiseEvent();
+            firingBulletStartedEvent.RaiseEvent();
         }
         if (context.phase == InputActionPhase.Canceled)
         {
-            firingStoppedEvent.RaiseEvent();
+            firingBulletStoppedEvent.RaiseEvent();
         }
     }
 
     public void OnMissile(InputAction.CallbackContext context)
     {
-        throw new System.NotImplementedException();
+        if (context.phase == InputActionPhase.Started)
+        {
+            firingMissileStartedEvent.RaiseEvent();
+        }
+        if (context.phase == InputActionPhase.Canceled)
+        {
+            firingMissileStoppedEvent.RaiseEvent();
+        }
     }
 }
