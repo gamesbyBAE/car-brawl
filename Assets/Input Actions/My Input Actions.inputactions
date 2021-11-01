@@ -1,0 +1,65 @@
+{
+    "name": "Input Actions",
+    "maps": [
+        {
+            "name": "Player Action Map",
+            "id": "15992c43-c7b2-4646-9d94-648cb0505592",
+            "actions": [
+                {
+                    "name": "Movement",
+                    "type": "PassThrough",
+                    "id": "e083e875-1442-4a00-8f3a-3a40ea74a040",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": ""
+                },
+                {
+                    "name": "Accelerate",
+                    "type": "Button",
+                    "id": "b61e4929-c4b7-4c1f-a2e7-6e8322637542",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": ""
+                },
+                {
+                    "name": "Brake",
+                    "type": "Button",
+                    "id": "0bfde971-16ca-48ab-b49e-8aac6aa1a3b7",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": ""
+                },
+                {
+                    "name": "Fire",
+                    "type": "Button",
+                    "id": "44cb09fd-e2c9-4dc1-b44e-80f7ff20619f",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": ""
+                },
+                {
+                    "name": "Missile",
+                    "type": "Button",
+                    "id": "9444ede3-79b0-4ea5-86f2-4de50a015680",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": ""
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "fa16a2b5-fb43-42b7-b7d5-abea8360dda3",
+                    "path": "<Gamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Movement",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
