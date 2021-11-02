@@ -8,22 +8,39 @@ public class PlayerController : MonoBehaviour
     [SerializeField] TextMeshProUGUI dirText = default;
 
     [Header("Events to Subscribe")]
-    [SerializeField] Vector2EventChannelSO directionValue = default;
-    
-    // Start is called before the first frame update
-    void Start()
-    {
-        //inputReader = GetComponent<InputReader>();
-        directionValue.OnVector2ValueRaised += Direction;
-    }
+    [SerializeField] Vector2EventChannelSO directionValueEvent = default;
+    [SerializeField] BoolEventChannelSO isBreakingValueEvent = default;
+    [SerializeField] BoolEventChannelSO isAcceleratingValueEvent = default;
 
-    private void OnDestroy()
+    bool isBreaking, isAccelerating;
+
+    private void OnEnable()
     {
-        directionValue.OnVector2ValueRaised -= Direction;
+        directionValueEvent.OnVector2ValueRaised += Direction;
+        isAcceleratingValueEvent.OnBoolValueRaised += Accelerating;
+        isBreakingValueEvent.OnBoolValueRaised += Breaking;
+    }
+    private void OnDisable()
+    {
+        directionValueEvent.OnVector2ValueRaised -= Direction;
+        isAcceleratingValueEvent.OnBoolValueRaised -= Accelerating;
+        isBreakingValueEvent.OnBoolValueRaised -= Breaking;
     }
     void Direction(Vector2 dir)
     {
         dirText.text = dir.ToString();
         Debug.Log("Reading Values:" + dir);
     }
+
+    void Accelerating(bool val)
+    {
+        isAccelerating = val;
+    }
+
+    void Breaking(bool val)
+    {
+        isBreaking = val;
+    }
+
+
 }
