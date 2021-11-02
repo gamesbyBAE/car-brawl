@@ -8,16 +8,12 @@ using UnityEngine.InputSystem;
 [CreateAssetMenu(fileName = "Input Reader", menuName = "Input Reader")]
 public class InputReader : ScriptableObject, MyInputActions.IPlayerActionMapActions
 {
-    [Header("Joystick Event")]
-    [SerializeField] Vector2EventChannelSO stickMovement;
-
-    [Header("Firing Bullet Events")]
-    [SerializeField] VoidEventChannelSO firingBulletStartedEvent;
-    [SerializeField] VoidEventChannelSO firingBulletStoppedEvent;
-
-    [Header("Firing Missile Events")]
-    [SerializeField] VoidEventChannelSO firingMissileStartedEvent;
-    [SerializeField] VoidEventChannelSO firingMissileStoppedEvent;
+    [Header("Events to Raise")]
+    [SerializeField] Vector2EventChannelSO stickMovement = default;
+    [SerializeField] BoolEventChannelSO isBreakingEvent = default;
+    [SerializeField] BoolEventChannelSO isAcceleratingEvent = default;
+    [SerializeField] BoolEventChannelSO isFiringBulletEvent = default;
+    [SerializeField] BoolEventChannelSO isFiringMissileEvent = default;
 
     MyInputActions inputActions;
     private void OnEnable()
@@ -49,25 +45,35 @@ public class InputReader : ScriptableObject, MyInputActions.IPlayerActionMapActi
 
         if (context.phase == InputActionPhase.Performed)
         {
-            Debug.Log("Performed");
+            isAcceleratingEvent.RaiseEvent(true);
         }
-
+        if (context.phase == InputActionPhase.Canceled)
+        {
+            isAcceleratingEvent.RaiseEvent(false);
+        }
     }
 
     public void OnBrake(InputAction.CallbackContext context)
     {
-        throw new System.NotImplementedException();
+        if (context.phase == InputActionPhase.Performed)
+        {
+            isBreakingEvent.RaiseEvent(true);
+        }
+        if (context.phase == InputActionPhase.Canceled)
+        {
+            isBreakingEvent.RaiseEvent(false);
+        }
     }
 
     public void OnFire(InputAction.CallbackContext context)
     {
         if (context.phase == InputActionPhase.Started)
         {
-            firingBulletStartedEvent.RaiseEvent();
+            isFiringBulletEvent.RaiseEvent(true);
         }
         if (context.phase == InputActionPhase.Canceled)
         {
-            firingBulletStoppedEvent.RaiseEvent();
+            isFiringBulletEvent.RaiseEvent(false);
         }
     }
 
@@ -75,11 +81,11 @@ public class InputReader : ScriptableObject, MyInputActions.IPlayerActionMapActi
     {
         if (context.phase == InputActionPhase.Started)
         {
-            firingMissileStartedEvent.RaiseEvent();
+            isFiringMissileEvent.RaiseEvent(true);
         }
         if (context.phase == InputActionPhase.Canceled)
         {
-            firingMissileStoppedEvent.RaiseEvent();
+            isFiringMissileEvent.RaiseEvent(false);
         }
     }
 }
