@@ -1,8 +1,9 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New Car Data",menuName = "Car Data")]
-public class CarData : ScriptableObject
+[CreateAssetMenu(fileName = "New Car Stats",menuName = "Car Stats")]
+public class CarStats : ScriptableObject
 {
+    [SerializeField] int mass = default;
     [SerializeField] int maxHP = default;
     [SerializeField] int maxSpeed = default;
     [SerializeField] int carControl = default;
@@ -11,6 +12,7 @@ public class CarData : ScriptableObject
     [SerializeField] float maxSteerAngle = default;
 
     // Getters
+    public int Mass => mass;
     public int MaxHP => maxHP;
     int MaxSpeed => maxSpeed;
     int CarControl => carControl;
