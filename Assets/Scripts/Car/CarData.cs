@@ -6,6 +6,7 @@ public class CarData : MonoBehaviour
 {
     //[SerializeField] CarStats carStats = default;
     [Header("Stats")]
+    [SerializeField] int mass = default;
     [SerializeField] int maxHP = default;
     [SerializeField] int maxSpeed = default;
     [SerializeField] int carControl = default;
@@ -26,6 +27,7 @@ public class CarData : MonoBehaviour
     [SerializeField] Transform backRightWheel = default;
 
     // Getters
+    public int Mass => mass;
     public int MaxHP => maxHP;
     public int MaxSpeed => maxSpeed;
     public int CarControl => carControl;
