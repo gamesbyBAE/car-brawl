@@ -38,6 +38,10 @@ public class InputReader : ScriptableObject, MyInputActions.IPlayerActionMapActi
         {
             stickMovement.RaiseEvent(inputActions.PlayerActionMap.Movement.ReadValue<Vector2>());
         }
+        if (context.canceled)
+        {
+            stickMovement.RaiseEvent(inputActions.PlayerActionMap.Movement.ReadValue<Vector2>());
+        }
     }
 
     public void OnAccelerate(InputAction.CallbackContext context)
