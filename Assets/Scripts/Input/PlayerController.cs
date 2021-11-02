@@ -17,6 +17,7 @@ public class PlayerController : MonoBehaviour
     bool isBreaking, isAccelerating;
     Vector2 steerDirection;
     float currentSteerAngle;
+    Rigidbody rb;
 
     private void OnEnable()
     {
@@ -30,17 +31,21 @@ public class PlayerController : MonoBehaviour
         isAcceleratingValueEvent.OnBoolValueRaised -= Accelerating;
         isBreakingValueEvent.OnBoolValueRaised -= Breaking;
     }
-
+    private void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+        rb.mass = carData.Mass;
+    }
     private void FixedUpdate()
     {
         if (isAccelerating)
         {
-            AccelerateCar();
+            ApplyAcceleration(carData.MotorForce);
         }
 
         if (isBreaking)
         {
-            ApplyBreak();
+            ApplyBreak(carData.BreakForce);
         }
 
         Steering();
@@ -48,21 +53,18 @@ public class PlayerController : MonoBehaviour
         UpdateVisuals();
     }
 
-    private void AccelerateCar()
+    private void ApplyAcceleration(float motorForce)
     {
-        Debug.Log("Inside Accelerate");
-        carData.FrontLeftWC.motorTorque = carData.MotorForce;
-        carData.FrontRightWC.motorTorque = carData.MotorForce;
-        carData.BackLeftWC.motorTorque = carData.MotorForce;
-        carData.BackRightWC.motorTorque = carData.MotorForce;
+        carData.FrontLeftWC.motorTorque = motorForce;
+        Debug.Log("Torque: "+carData.FrontLeftWC.motorTorque);
+        carData.FrontRightWC.motorTorque = motorForce;
     }
-    private void ApplyBreak()
+    private void ApplyBreak(float breakForce)
     {
-        Debug.Log("Inside Break");
-        carData.FrontLeftWC.brakeTorque = carData.BreakForce;
-        carData.FrontRightWC.brakeTorque = carData.BreakForce;
-        carData.BackLeftWC.brakeTorque = carData.BreakForce;
-        carData.BackRightWC.brakeTorque = carData.BreakForce;
+        carData.FrontLeftWC.brakeTorque = breakForce;
+        carData.FrontRightWC.brakeTorque = breakForce;
+        carData.BackLeftWC.brakeTorque = breakForce;
+        carData.BackRightWC.brakeTorque = breakForce;
     }
 
     void Steering()
@@ -71,6 +73,7 @@ public class PlayerController : MonoBehaviour
         carData.FrontLeftWC.steerAngle = currentSteerAngle;
         carData.FrontRightWC.steerAngle = currentSteerAngle;
     }
+
     void UpdateVisuals()
     {
         UpdateSingleWheel(carData.FrontLeftWC, carData.FrontLeftWheel);
@@ -98,10 +101,21 @@ public class PlayerController : MonoBehaviour
     void Accelerating(bool val)
     {
         isAccelerating = val;
+
+        // Stop Acceleratin the Car.
+        if (!isAccelerating)
+        {
+            ApplyAcceleration(0);
+        }
     }
 
     void Breaking(bool val)
     {
         isBreaking = val;
+
+        if (!isBreaking)
+        {
+            ApplyBreak(0);
+        }
     }
 }
