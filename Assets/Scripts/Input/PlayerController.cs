@@ -1,12 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using TMPro;
-using System;
 
+/// <summary>
+/// Handles accelerating, breaking and steering of the car.
+/// </summary>
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] TextMeshProUGUI dirText = default;
     [SerializeField] CarData carData = default; // Need to assign on runtime according to car selected by the user.
 
     [Header("Events to Subscribe")]
@@ -16,7 +16,7 @@ public class PlayerController : MonoBehaviour
 
     bool isBreaking, isAccelerating;
     Vector2 steerDirection;
-    float currentSteerAngle;
+    float currentSteerAngle, wheelRadius;
     Rigidbody rb;
 
     private void OnEnable()
@@ -35,10 +35,11 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         rb.mass = carData.Mass;
+        wheelRadius = carData.BackLeftWC.radius;
     }
     private void FixedUpdate()
     {
-        if (isAccelerating)
+        if ((isAccelerating) && ((2 * Mathf.PI * wheelRadius * carData.BackLeftWC.rpm) < carData.MaxSpeed)) //Speed = Circumference * RPM
         {
             ApplyAcceleration(carData.MotorForce);
         }
@@ -56,7 +57,6 @@ public class PlayerController : MonoBehaviour
     private void ApplyAcceleration(float motorForce)
     {
         carData.FrontLeftWC.motorTorque = motorForce;
-        Debug.Log("Torque: "+carData.FrontLeftWC.motorTorque);
         carData.FrontRightWC.motorTorque = motorForce;
     }
     private void ApplyBreak(float breakForce)
@@ -74,6 +74,7 @@ public class PlayerController : MonoBehaviour
         carData.FrontRightWC.steerAngle = currentSteerAngle;
     }
 
+    // Rotates the wheel meshes and turns accordingly.
     void UpdateVisuals()
     {
         UpdateSingleWheel(carData.FrontLeftWC, carData.FrontLeftWheel);
@@ -81,7 +82,6 @@ public class PlayerController : MonoBehaviour
         UpdateSingleWheel(carData.BackLeftWC, carData.BackLeftWheel);
         UpdateSingleWheel(carData.BackRightWC, carData.BackRightWheel);
     }
-
     private void UpdateSingleWheel(WheelCollider wheelCollider, Transform wheelTransform)
     {
         wheelCollider.GetWorldPose(out Vector3 pos, out Quaternion rot);
@@ -91,18 +91,19 @@ public class PlayerController : MonoBehaviour
 
     void Direction(Vector2 dir)
     {
-        if (dir.y >= 0)
-        {
-            steerDirection = dir;
-        }
-        dirText.text = steerDirection.ToString();
+        // Converting the negative value to positive since we don't want the tire
+        // to overshoot maxSteerAngle & suddenly face opposite direction when
+        // the joystick is pulled down.
+        dir.y = dir.y < 0 ? -dir.y : dir.y; 
+
+        steerDirection = dir;
     }
 
     void Accelerating(bool val)
     {
         isAccelerating = val;
 
-        // Stop Acceleratin the Car.
+        // Stop Accelerating the Car.
         if (!isAccelerating)
         {
             ApplyAcceleration(0);
