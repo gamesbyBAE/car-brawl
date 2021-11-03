@@ -15,6 +15,9 @@ public class CarData : MonoBehaviour
     [SerializeField] float breakForce = default;
     [SerializeField] float maxSteerAngle = default;
 
+    [Space]
+    [SerializeField] BoxCollider boxCollider = default;
+
     [Header("Wheel Colliders")]
     [SerializeField] WheelCollider frontLeftWC = default;
     [SerializeField] WheelCollider frontRightWC = default;
@@ -51,5 +54,16 @@ public class CarData : MonoBehaviour
     public Transform BackRightWheel => backRightWheel;
     #endregion
 
+    public BoxCollider CarCollider
+    {
+        set
+        {
+            boxCollider = value;
+        }
+        get
+        {
+            return boxCollider;
+        }
+    }
     //public CarStats CarStats => carStats;
 }
