@@ -1,7 +1,10 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Pools bullets, returns a bullet from the pool on request and
+/// puts back bullet in pool.
+/// </summary>
 public class BulletPooler : MonoBehaviour
 {
     [SerializeField] GameObject bulletPrefab = default;
@@ -40,13 +43,9 @@ public class BulletPooler : MonoBehaviour
 
     void GetFromPool()
     {
-        GameObject currentBullet = bulletPool.Count > 0 ? bulletPool.Dequeue() : null;
-        if (currentBullet == null)
-        {
-            currentBullet = Instantiate(bulletPrefab, transform);
-        }
+        // If there's something in the queue, then get that object else instantiate.
+        GameObject currentBullet = bulletPool.Count > 0 ? bulletPool.Dequeue() : Instantiate(bulletPrefab, transform);
         currentBullet.SetActive(true);
-
         dequeuedBullet.RaiseEvent(currentBullet);
     }
 
