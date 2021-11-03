@@ -7,8 +7,10 @@ public class BulletBehaviour : MonoBehaviour
     [SerializeField] float lifeTime = default;
     [SerializeField] StringVariableSO turretTag = default;
 
+    [Header("Events to Raise")]
     [SerializeField] GameObjectEventChannelSO usedBullet = default;
 
+    public int Damage { get; set; }
     private void OnEnable()
     {
         Invoke("DisableBullet", lifeTime);
@@ -18,7 +20,8 @@ public class BulletBehaviour : MonoBehaviour
     {
         if (other.CompareTag(turretTag.StringValue()))
         {
-            Debug.Log("Collided with Turret");
+            // Give damage to the Turret.
+
             DisableBullet();
         }
     }
