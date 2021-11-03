@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e14970e2702ed641895224fcd41d28a, type: 3}
   m_Name: F1 Car Stats
   m_EditorClassIdentifier: 
+  carPrefab: {fileID: 6214723280567011402, guid: 0eca486a5e025c9428ef900651a53379,
+    type: 3}
   mass: 1000
   maxHP: 150
   maxSpeed: 500
