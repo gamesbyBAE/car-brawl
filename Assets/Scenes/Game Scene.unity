@@ -270,7 +270,7 @@ GameObject:
   - component: {fileID: 207864426}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -324,7 +324,7 @@ Transform:
   - {fileID: 1185814069}
   - {fileID: 543450652736602446}
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &328185698
 GameObject:
@@ -965,7 +965,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
 --- !u!1 &758123974
 GameObject:
@@ -1032,7 +1032,7 @@ Transform:
   m_Children:
   - {fileID: 1330120415}
   m_Father: {fileID: 0}
-  m_RootOrder: 6
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 32.005, y: 0, z: 0}
 --- !u!1 &923648122
 GameObject:
@@ -1211,7 +1211,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 22.42, y: -49.86, z: 0}
 --- !u!114 &963194229
 MonoBehaviour:
@@ -1802,6 +1802,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   projectileSpeed: 3
+  weaponStats: {fileID: 11400000, guid: 3fab6114bbd0b0942a78ed4cc6ec21b8, type: 2}
   getProjectile: {fileID: 11400000, guid: fb39606730fa2694eb189ae8dbf49226, type: 2}
   isFiring: {fileID: 11400000, guid: 0b78d345fc89905419064ccce2a279e2, type: 2}
   dequeuedProjectile: {fileID: 11400000, guid: ea21cd4ce5007024a8ea52f139dc7862, type: 2}
@@ -1910,7 +1911,7 @@ Transform:
   m_LocalScale: {x: 88.78, y: 0.1550435, z: 88.78}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 3
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1278343602
 GameObject:
@@ -1944,7 +1945,7 @@ Transform:
   - {fileID: 544087579}
   - {fileID: 923648123}
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1289627498
 GameObject:
@@ -2320,7 +2321,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1486036475
 GameObject:
@@ -2468,9 +2469,10 @@ GameObject:
   - component: {fileID: 1674147673}
   - component: {fileID: 1674147672}
   - component: {fileID: 1674147671}
+  - component: {fileID: 1674147675}
   m_Layer: 0
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: Turret
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2545,12 +2547,28 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1674147670}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.23357564, y: 0.471, z: 3.982}
+  m_LocalPosition: {x: 0, y: 0.471, z: 3.982}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 7
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &1674147675
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674147670}
+  serializedVersion: 2
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &1930680634
 GameObject:
   m_ObjectHideFlags: 0

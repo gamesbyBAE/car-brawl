@@ -1,10 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class Fire : MonoBehaviour
 {
     [SerializeField] float projectileSpeed = default;
+    [SerializeField] GunStats weaponStats = default;
 
     [Header("Events to Raise")]
     [SerializeField] VoidEventChannelSO getProjectile = default;
@@ -16,7 +18,10 @@ public class Fire : MonoBehaviour
     IEnumerator coroutine;
     WaitForSeconds waitTime;
 
-    GameObject projectile;
+    GameObject projectileGO;
+    Vector3 spawnPosition;
+    int ammoCount, damageToApply;
+    float rand;
 
     private void OnEnable()
     {
@@ -29,9 +34,13 @@ public class Fire : MonoBehaviour
         dequeuedProjectile.OnGameObjectValueRaised -= ReceiveProjectile;
     }
 
-    private void Start()
+    private void Awake()
     {
-        waitTime = new WaitForSeconds(0.1f);
+        GameObject gunGO = Instantiate(weaponStats.GunPrefab, transform);
+        spawnPosition = gunGO.transform.GetChild(0).gameObject.transform.localPosition;
+
+        waitTime = new WaitForSeconds(this.weaponStats.FireRate);
+        ammoCount = weaponStats.MaxAmmo;
     }
 
     void ToFire(bool val)
@@ -51,17 +60,50 @@ public class Fire : MonoBehaviour
     {
         while (true)
         {
-            getProjectile.RaiseEvent();
-            yield return new WaitUntil(() => projectile != null);
-            projectile.GetComponent<Rigidbody>().AddForce(Vector3.forward * projectileSpeed, ForceMode.Impulse);
-            projectile = null;
+            if (ammoCount>0)
+            {
+                getProjectile.RaiseEvent();
+                //yield return new WaitUntil(() => projectile != null);
 
-            yield return waitTime;
+                projectileGO.transform.localPosition = spawnPosition;
+                BulletDamageCalculator();
+                projectileGO.GetComponent<Rigidbody>().AddForce(Vector3.forward * projectileSpeed, ForceMode.Impulse);
+                ammoCount -= 1;
+                projectileGO = null;
+                yield return waitTime;
+            }
+            else
+            {
+                yield return null;
+            }
         }
+    }
+
+    private void BulletDamageCalculator()
+    {
+        rand = Random.value;
+        if (rand <= (weaponStats.CritChance/100))
+        {
+            damageToApply = weaponStats.CritDamage;
+        }
+        else
+        {
+            damageToApply = weaponStats.Damage;
+        }
+        projectileGO.GetComponent<BulletBehaviour>().Damage = damageToApply;
     }
 
     void ReceiveProjectile(GameObject go)
     {
-        projectile = go;
+        projectileGO = go;
+    }
+
+    void AmmoRefill(int val)
+    {
+        ammoCount += val;
+        if (ammoCount > weaponStats.MaxAmmo)
+        {
+            ammoCount = weaponStats.MaxAmmo;
+        }
     }
 }
