@@ -18,6 +18,7 @@ public class PlayerController : MonoBehaviour
     Vector2 steerDirection;
     float currentSteerAngle, wheelRadius;
     Rigidbody rb;
+    BoxCollider boxCollider;
 
     private void OnEnable()
     {
@@ -35,7 +36,15 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         rb.mass = carData.Mass;
+
         wheelRadius = carData.BackLeftWC.radius;
+
+        //Replicates the box collider of the car model
+        //and disables from the car.
+        boxCollider = GetComponent<BoxCollider>();
+        boxCollider.size = carData.CarCollider.size;
+        boxCollider.center = carData.CarCollider.center;
+        carData.CarCollider.enabled = false;
     }
     private void FixedUpdate()
     {
