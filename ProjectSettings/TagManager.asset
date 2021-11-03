@@ -5,6 +5,10 @@ TagManager:
   serializedVersion: 2
   tags:
   - Turret
+  - Small Ammo
+  - Large Ammo
+  - Small HP
+  - Large HP
   layers:
   - Default
   - TransparentFX
