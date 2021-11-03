@@ -4,19 +4,29 @@ using UnityEngine;
 
 public class Fire : MonoBehaviour
 {
+    [SerializeField] float projectileSpeed = default;
+
+    [Header("Events to Raise")]
+    [SerializeField] VoidEventChannelSO getProjectile = default;
+
     [Header("Events to Subscribe")]
     [SerializeField] BoolEventChannelSO isFiring = default;
+    [SerializeField] GameObjectEventChannelSO dequeuedProjectile = default;
 
     IEnumerator coroutine;
     WaitForSeconds waitTime;
 
+    GameObject projectile;
+
     private void OnEnable()
     {
         isFiring.OnBoolValueRaised += ToFire;
+        dequeuedProjectile.OnGameObjectValueRaised += ReceiveProjectile;
     }
     private void OnDisable()
     {
         isFiring.OnBoolValueRaised -= ToFire;
+        dequeuedProjectile.OnGameObjectValueRaised -= ReceiveProjectile;
     }
 
     private void Start()
@@ -41,8 +51,17 @@ public class Fire : MonoBehaviour
     {
         while (true)
         {
-            Debug.Log("Pew Pew");
+            getProjectile.RaiseEvent();
+            yield return new WaitUntil(() => projectile != null);
+            projectile.GetComponent<Rigidbody>().AddForce(Vector3.forward * projectileSpeed, ForceMode.Impulse);
+            projectile = null;
+
             yield return waitTime;
         }
+    }
+
+    void ReceiveProjectile(GameObject go)
+    {
+        projectile = go;
     }
 }
