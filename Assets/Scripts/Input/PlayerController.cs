@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] BoolEventChannelSO isBreakingValueEvent = default;
     [SerializeField] BoolEventChannelSO isAcceleratingValueEvent = default;
 
-    bool isBreaking, isAccelerating;
+    bool isBreaking, isAccelerating, isReversing;
     Vector2 steerDirection;
     float currentSteerAngle, wheelRadius;
     Rigidbody rb;
@@ -39,7 +39,7 @@ public class PlayerController : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        if ((isAccelerating) && ((2 * Mathf.PI * wheelRadius * carData.BackLeftWC.rpm) < carData.MaxSpeed)) //Speed = Circumference * RPM
+        if ((isAccelerating) && (CurrentSpeed() < carData.MaxSpeed)) //Speed = Circumference * RPM
         {
             ApplyAcceleration(carData.MotorForce);
         }
@@ -47,6 +47,11 @@ public class PlayerController : MonoBehaviour
         if (isBreaking)
         {
             ApplyBreak(carData.BreakForce);
+        }
+
+        if (isReversing)
+        {
+            ApplyReversing(-carData.ReverseForce);
         }
 
         Steering();
@@ -69,6 +74,13 @@ public class PlayerController : MonoBehaviour
         carData.BackRightWC.brakeTorque = breakForce;
     }
 
+    void ApplyReversing(float reverseForce)
+    {
+        carData.FrontLeftWC.motorTorque = reverseForce;
+        carData.FrontRightWC.motorTorque = reverseForce;
+        carData.BackLeftWC.motorTorque = reverseForce;
+        carData.BackRightWC.motorTorque = reverseForce;
+    }
     void Steering()
     {
         currentSteerAngle = carData.MaxSteerAngle * Mathf.Atan(steerDirection.x / steerDirection.y);
@@ -112,13 +124,37 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // Handles breaking or reversing according to the button press and speed of the car.
     void Breaking(bool val)
     {
-        isBreaking = val;
-
-        if (!isBreaking)
+        if (val)
         {
-            ApplyBreak(0);
+            if (CurrentSpeed() > 0)
+            {
+                isBreaking = true;
+            }
+            else if (CurrentSpeed() <= 0)
+            {
+                isReversing = true;
+            }
         }
+        else if (!val)
+        {
+            if (isBreaking)
+            {
+                isBreaking = false;
+                ApplyBreak(0);
+            }
+            else if (isReversing)
+            {
+                isReversing = false;
+                ApplyReversing(0);
+            }
+        }
+    }
+
+    float CurrentSpeed()
+    {
+        return 2 * Mathf.PI * wheelRadius * carData.BackLeftWC.rpm;
     }
 }

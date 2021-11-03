@@ -1026,7 +1026,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 758123974}
-  m_LocalRotation: {x: 0.25349462, y: -0.006604989, z: 0.0017309078, w: 0.9673127}
+  m_LocalRotation: {x: 0.2534946, y: -0.006605018, z: 0.0017309152, w: 0.9673127}
   m_LocalPosition: {x: 0.09, y: 3.709, z: -6.59}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
@@ -1206,7 +1206,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
-  m_LocalRotation: {x: 0.25349462, y: -0.006604989, z: 0.0017309078, w: 0.9673127}
+  m_LocalRotation: {x: 0.2534946, y: -0.006605018, z: 0.0017309152, w: 0.9673127}
   m_LocalPosition: {x: 0.09, y: 3.709, z: -6.59}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
@@ -2755,6 +2755,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: F1 Car
+      objectReference: {fileID: 0}
+    - target: {fileID: 6556757495769970000, guid: 0eca486a5e025c9428ef900651a53379,
+        type: 3}
+      propertyPath: reverseForce
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 6734272638949806832, guid: 0eca486a5e025c9428ef900651a53379,
         type: 3}
