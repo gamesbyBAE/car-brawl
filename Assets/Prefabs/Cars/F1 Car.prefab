@@ -208,7 +208,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6214723280567011402}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
@@ -248,9 +248,10 @@ MonoBehaviour:
   maxSpeed: 500
   carControl: 200
   motorForce: 1000
-  reverseForce: 1000
+  reverseForce: 500
   breakForce: 800
   maxSteerAngle: 20
+  boxCollider: {fileID: 6556757495769970001}
   frontLeftWC: {fileID: 6556757497123340105}
   frontRightWC: {fileID: 6556757497568007065}
   backLeftWC: {fileID: 6556757495785383487}
