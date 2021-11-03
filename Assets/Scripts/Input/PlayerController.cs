@@ -58,6 +58,8 @@ public class PlayerController : MonoBehaviour
     {
         carData.FrontLeftWC.motorTorque = motorForce;
         carData.FrontRightWC.motorTorque = motorForce;
+        carData.BackLeftWC.motorTorque = motorForce;
+        carData.BackRightWC.motorTorque = motorForce;
     }
     private void ApplyBreak(float breakForce)
     {
