@@ -11,6 +11,7 @@ public class CarData : MonoBehaviour
     [SerializeField] int maxSpeed = default;
     [SerializeField] int carControl = default;
     [SerializeField] float motorForce = default;
+    [SerializeField] float reverseForce = default;
     [SerializeField] float breakForce = default;
     [SerializeField] float maxSteerAngle = default;
 
@@ -32,6 +33,7 @@ public class CarData : MonoBehaviour
     public int MaxSpeed => maxSpeed;
     public int CarControl => carControl;
     public float MotorForce => motorForce;
+    public float ReverseForce => reverseForce;
     public float BreakForce => breakForce;
     public float MaxSteerAngle => maxSteerAngle;
 

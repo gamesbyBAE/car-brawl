@@ -248,6 +248,7 @@ MonoBehaviour:
   maxSpeed: 500
   carControl: 200
   motorForce: 1000
+  reverseForce: 1000
   breakForce: 800
   maxSteerAngle: 20
   frontLeftWC: {fileID: 6556757497123340105}
