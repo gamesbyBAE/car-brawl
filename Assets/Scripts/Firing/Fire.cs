@@ -1,12 +1,13 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class Fire : MonoBehaviour
 {
     [SerializeField] float projectileSpeed = default;
-    [SerializeField] GunStats weaponStats = default;
+    [SerializeReference] GunStatsListVariableSO gunsList = default;
+
+    //[SerializeField] GunStats weaponStats = default;
 
     [Header("Events to Raise")]
     [SerializeField] VoidEventChannelSO getProjectile = default;
@@ -14,33 +15,36 @@ public class Fire : MonoBehaviour
     [Header("Events to Subscribe")]
     [SerializeField] BoolEventChannelSO isFiring = default;
     [SerializeField] GameObjectEventChannelSO dequeuedProjectile = default;
+    [SerializeField] IntEventChannelSO gunsListIndex = default;
 
     IEnumerator coroutine;
     WaitForSeconds waitTime;
 
     GameObject projectileGO;
-    Vector3 spawnPosition;
-    int ammoCount, damageToApply;
+    Transform bulletSpawnPosition;
+    int ammoCount, damageToApply, currentGunIndex;
     float rand;
 
     private void OnEnable()
     {
         isFiring.OnBoolValueRaised += ToFire;
         dequeuedProjectile.OnGameObjectValueRaised += ReceiveProjectile;
+        gunsListIndex.OnIntValueRaised += Initialise;
     }
     private void OnDisable()
     {
         isFiring.OnBoolValueRaised -= ToFire;
         dequeuedProjectile.OnGameObjectValueRaised -= ReceiveProjectile;
+        gunsListIndex.OnIntValueRaised -= Initialise;
     }
 
-    private void Awake()
+    void Initialise(int val)
     {
-        GameObject gunGO = Instantiate(weaponStats.GunPrefab, transform);
-        spawnPosition = gunGO.transform.GetChild(0).gameObject.transform.localPosition;
+        currentGunIndex = val;
+        bulletSpawnPosition = gunsList.GunStatsList()[currentGunIndex].GunPrefab.transform.GetChild(0).gameObject.transform;
 
-        waitTime = new WaitForSeconds(this.weaponStats.FireRate);
-        ammoCount = weaponStats.MaxAmmo;
+        waitTime = new WaitForSeconds(gunsList.GunStatsList()[currentGunIndex].FireRate);
+        ammoCount = gunsList.GunStatsList()[currentGunIndex].MaxAmmo;
     }
 
     void ToFire(bool val)
@@ -60,14 +64,18 @@ public class Fire : MonoBehaviour
     {
         while (true)
         {
-            if (ammoCount>0)
+            if (ammoCount > 0)
             {
                 getProjectile.RaiseEvent();
                 //yield return new WaitUntil(() => projectile != null);
 
-                projectileGO.transform.localPosition = spawnPosition;
                 BulletDamageCalculator();
-                projectileGO.GetComponent<Rigidbody>().AddForce(Vector3.forward * projectileSpeed, ForceMode.Impulse);
+
+                projectileGO.transform.localPosition = bulletSpawnPosition.localPosition;
+                projectileGO.transform.localRotation = Quaternion.Euler(90, 0, 0); //x = 90 because prefab's original x-value of Rotation is 90. 
+                projectileGO.GetComponent<Rigidbody>().velocity = Vector3.zero;
+                projectileGO.GetComponent<Rigidbody>().AddForce(transform.forward * projectileSpeed, ForceMode.Impulse);
+
                 ammoCount -= 1;
                 projectileGO = null;
                 yield return waitTime;
@@ -82,13 +90,13 @@ public class Fire : MonoBehaviour
     private void BulletDamageCalculator()
     {
         rand = Random.value;
-        if (rand <= (weaponStats.CritChance/100))
+        if (rand <= (gunsList.GunStatsList()[currentGunIndex].CritChance/100))
         {
-            damageToApply = weaponStats.CritDamage;
+            damageToApply = gunsList.GunStatsList()[currentGunIndex].CritDamage;
         }
         else
         {
-            damageToApply = weaponStats.Damage;
+            damageToApply = gunsList.GunStatsList()[currentGunIndex].Damage;
         }
         projectileGO.GetComponent<BulletBehaviour>().Damage = damageToApply;
     }
@@ -101,9 +109,11 @@ public class Fire : MonoBehaviour
     void AmmoRefill(int val)
     {
         ammoCount += val;
-        if (ammoCount > weaponStats.MaxAmmo)
+        Mathf.Clamp(ammoCount, val, gunsList.GunStatsList()[currentGunIndex].MaxAmmo); //Test this way.
+
+        /*if (ammoCount > gunsList.GunStatsList()[currentGunIndex].MaxAmmo)
         {
-            ammoCount = weaponStats.MaxAmmo;
-        }
+            ammoCount = gunsList.GunStatsList()[currentGunIndex].MaxAmmo;
+        }*/
     }
 }
