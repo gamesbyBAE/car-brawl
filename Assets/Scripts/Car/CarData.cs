@@ -17,6 +17,7 @@ public class CarData : MonoBehaviour
 
     [Space]
     [SerializeField] BoxCollider boxCollider = default;
+    [SerializeField] Transform gunMountPosition = default;
 
     [Header("Wheel Colliders")]
     [SerializeField] WheelCollider frontLeftWC = default;
@@ -40,6 +41,20 @@ public class CarData : MonoBehaviour
     public float BreakForce => breakForce;
     public float MaxSteerAngle => maxSteerAngle;
 
+    public BoxCollider CarCollider
+    {
+        set
+        {
+            boxCollider = value;
+        }
+        get
+        {
+            return boxCollider;
+        }
+    }
+
+    public Vector3 GunMountPosition => gunMountPosition.transform.position;
+
     #region Wheel Colliders
     public WheelCollider FrontLeftWC => frontLeftWC;
     public WheelCollider FrontRightWC => frontRightWC;
@@ -54,16 +69,5 @@ public class CarData : MonoBehaviour
     public Transform BackRightWheel => backRightWheel;
     #endregion
 
-    public BoxCollider CarCollider
-    {
-        set
-        {
-            boxCollider = value;
-        }
-        get
-        {
-            return boxCollider;
-        }
-    }
     //public CarStats CarStats => carStats;
 }
