@@ -7,13 +7,15 @@ using UnityEngine;
 /// </summary>
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] CarData carData = default; // Need to assign on runtime according to car selected by the user.
+    [SerializeField] GOListVariableSO carsList = default;
 
     [Header("Events to Subscribe")]
     [SerializeField] Vector2EventChannelSO directionValueEvent = default;
     [SerializeField] BoolEventChannelSO isBreakingValueEvent = default;
     [SerializeField] BoolEventChannelSO isAcceleratingValueEvent = default;
+    [SerializeField] IntEventChannelSO carsListIndex = default;
 
+    CarData carData; // Need to assign on runtime according to car selected by the user.
     bool isBreaking, isAccelerating, isReversing;
     Vector2 steerDirection;
     float currentSteerAngle, wheelRadius;
@@ -25,15 +27,37 @@ public class PlayerController : MonoBehaviour
         directionValueEvent.OnVector2ValueRaised += Direction;
         isAcceleratingValueEvent.OnBoolValueRaised += Accelerating;
         isBreakingValueEvent.OnBoolValueRaised += Breaking;
+        carsListIndex.OnIntValueRaised += InitialiseValues;
     }
     private void OnDisable()
     {
         directionValueEvent.OnVector2ValueRaised -= Direction;
         isAcceleratingValueEvent.OnBoolValueRaised -= Accelerating;
         isBreakingValueEvent.OnBoolValueRaised -= Breaking;
+        carsListIndex.OnIntValueRaised -= InitialiseValues;
     }
-    private void Start()
+    /*private void Start()
     {
+        GameObject carGO = Instantiate(carsList.GameObjectList()[0], transform); //TO-DO: Assign dynamically later
+        carData = carGO.GetComponent<CarData>();
+
+        rb = GetComponent<Rigidbody>();
+        rb.mass = carData.Mass;
+
+        wheelRadius = carData.BackLeftWC.radius;
+
+        //Replicates the box collider of the car model
+        //and disables from the car.
+        boxCollider = GetComponent<BoxCollider>();
+        boxCollider.size = carData.CarCollider.size;
+        boxCollider.center = carData.CarCollider.center;
+        carData.CarCollider.enabled = false;
+    }*/
+    void InitialiseValues(int val)
+    {
+        GameObject carGO = Instantiate(carsList.GameObjectList()[val], transform); //TO-DO: Assign dynamically later
+        carData = carGO.GetComponent<CarData>();
+
         rb = GetComponent<Rigidbody>();
         rb.mass = carData.Mass;
 
@@ -46,34 +70,36 @@ public class PlayerController : MonoBehaviour
         boxCollider.center = carData.CarCollider.center;
         carData.CarCollider.enabled = false;
     }
+
     private void FixedUpdate()
     {
-        if ((isAccelerating) && (CurrentSpeed() < carData.MaxSpeed)) //Speed = Circumference * RPM
+        if (carData)
         {
-            ApplyAcceleration(carData.MotorForce);
+            if ((isAccelerating) && (CurrentSpeed() < carData.MaxSpeed)) //Speed = Circumference * RPM
+            {
+                ApplyAcceleration(carData.MotorForce);
+            }
+
+            if (isBreaking)
+            {
+                ApplyBreak(carData.BreakForce);
+            }
+
+            if (isReversing)
+            {
+                ApplyReversing(-carData.ReverseForce);
+            }
+
+            Steering();
+
+            UpdateVisuals();
         }
-
-        if (isBreaking)
-        {
-            ApplyBreak(carData.BreakForce);
-        }
-
-        if (isReversing)
-        {
-            ApplyReversing(-carData.ReverseForce);
-        }
-
-        Steering();
-
-        UpdateVisuals();
     }
 
     private void ApplyAcceleration(float motorForce)
     {
         carData.FrontLeftWC.motorTorque = motorForce;
         carData.FrontRightWC.motorTorque = motorForce;
-        carData.BackLeftWC.motorTorque = motorForce;
-        carData.BackRightWC.motorTorque = motorForce;
     }
     private void ApplyBreak(float breakForce)
     {
@@ -161,7 +187,7 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
-
+    
     float CurrentSpeed()
     {
         return 2 * Mathf.PI * wheelRadius * carData.BackLeftWC.rpm;
