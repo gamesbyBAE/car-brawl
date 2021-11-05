@@ -18,4 +18,4 @@ MonoBehaviour:
   fireRate: 600
   damage: 25
   critChance: 10
-  critDamage: 40
+  critDamage: 50

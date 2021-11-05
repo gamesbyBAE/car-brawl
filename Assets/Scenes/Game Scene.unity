@@ -587,6 +587,7 @@ GameObject:
   - component: {fileID: 207864429}
   - component: {fileID: 207864426}
   - component: {fileID: 207864430}
+  - component: {fileID: 207864431}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -684,6 +685,21 @@ MonoBehaviour:
   largeAmmoAmount: 100
   smallHealthAmount: 50
   largeHealthAmount: 100
+--- !u!114 &207864431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 207864425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8978016291a486f45bfe935c486dccea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  informDeath: {fileID: 11400000, guid: a5112e503baada54ab8a5fb0307217c8, type: 2}
+  carMaxHP: {fileID: 11400000, guid: b099f832ce37e9f45a4f0a1cf5f1fab1, type: 2}
+  playerHPChanged: {fileID: 11400000, guid: 7b15ccba098f9da4aa70dbdba5a3d0f3, type: 2}
 --- !u!1 &262819305
 GameObject:
   m_ObjectHideFlags: 0
@@ -1484,6 +1500,7 @@ GameObject:
   m_Component:
   - component: {fileID: 558815540}
   - component: {fileID: 558815539}
+  - component: {fileID: 558815537}
   m_Layer: 0
   m_Name: Turret 1
   m_TagString: Turret
@@ -1491,6 +1508,20 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &558815537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558815536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 863845b6b4ee1714283157c98110d065, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  informDeath: {fileID: 11400000, guid: 441dc3685d4b8cd4eb900c1c5067acbb, type: 2}
+  enemyMaxHP: {fileID: 11400000, guid: 1c9b3f28bc8d9a040bf2b10acaf81c77, type: 2}
 --- !u!65 &558815539
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2179,6 +2210,105 @@ MonoBehaviour:
   m_CameraActivatedEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &996601575
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 996601579}
+  - component: {fileID: 996601578}
+  - component: {fileID: 996601577}
+  - component: {fileID: 996601576}
+  m_Layer: 5
+  m_Name: Info Canvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &996601576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996601575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &996601577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996601575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &996601578
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996601575}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!224 &996601579
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996601575}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 17
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &996801646
 GameObject:
   m_ObjectHideFlags: 0
@@ -2729,7 +2859,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4eb53b091adcce48b0ca79725cc44de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  carsList: {fileID: 11400000, guid: cb491f5cfee39fc4cb264094b6429e4a, type: 2}
   carsListIndex: {fileID: 11400000, guid: d4d4f57cc0cc3b949888e7861efd3d26, type: 2}
+  carMaxHP: {fileID: 11400000, guid: b099f832ce37e9f45a4f0a1cf5f1fab1, type: 2}
   gunsListIndex: {fileID: 11400000, guid: 70e9b221f5a8ed44ebfa8755de7fc89c, type: 2}
 --- !u!1 &1080703318
 GameObject:
@@ -2913,7 +3045,6 @@ MonoBehaviour:
   pool: {fileID: 366954491}
   gunsList: {fileID: 11400000, guid: 7b0655fc97f1f4649be9cc0d11f20d8a, type: 2}
   isFiring: {fileID: 11400000, guid: 0b78d345fc89905419064ccce2a279e2, type: 2}
-  dequeuedProjectile: {fileID: 11400000, guid: ea21cd4ce5007024a8ea52f139dc7862, type: 2}
   gunsListIndex: {fileID: 11400000, guid: 70e9b221f5a8ed44ebfa8755de7fc89c, type: 2}
 --- !u!114 &1185814072
 MonoBehaviour:
@@ -3044,9 +3175,9 @@ MonoBehaviour:
   pool: {fileID: 1873347275}
   gunsList: {fileID: 11400000, guid: a7b1db55b18597c40853c8abdd857968, type: 2}
   isFiring: {fileID: 0}
-  dequeuedProjectile: {fileID: 11400000, guid: 642e6c8b54a9194458d6dc0f18adb756, type: 2}
   gunsListIndex: {fileID: 11400000, guid: 70e9b221f5a8ed44ebfa8755de7fc89c, type: 2}
   childPivot: {fileID: 1882790373}
+  gunStatsToUse: 1
   fireRaisedBy: {fileID: 11400000, guid: 40058a3a2ba0aa9478e6b81034aafb71, type: 2}
 --- !u!1 &1238559531
 GameObject:
@@ -3339,9 +3470,9 @@ MonoBehaviour:
   pool: {fileID: 1873347275}
   gunsList: {fileID: 11400000, guid: a7b1db55b18597c40853c8abdd857968, type: 2}
   isFiring: {fileID: 0}
-  dequeuedProjectile: {fileID: 11400000, guid: 642e6c8b54a9194458d6dc0f18adb756, type: 2}
-  gunsListIndex: {fileID: 11400000, guid: 70e9b221f5a8ed44ebfa8755de7fc89c, type: 2}
+  gunsListIndex: {fileID: 0}
   childPivot: {fileID: 58545212}
+  gunStatsToUse: 0
   fireRaisedBy: {fileID: 11400000, guid: 40058a3a2ba0aa9478e6b81034aafb71, type: 2}
 --- !u!1 &1330120414
 GameObject:
