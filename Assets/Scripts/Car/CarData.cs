@@ -33,7 +33,7 @@ public class CarData : MonoBehaviour
 
     // Getters
     public int Mass => mass;
-    public int MaxHP => maxHP;
+    public int CarMaxHP => maxHP;
     public int MaxSpeed => maxSpeed;
     public int CarControl => carControl;
     public float MotorForce => motorForce;
