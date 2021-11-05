@@ -74,7 +74,7 @@ public class Fire : MonoBehaviour
 
                 BulletDamageCalculator();
 
-                projectileGO.transform.localPosition = bulletSpawnPosition.localPosition;
+                projectileGO.transform.position = transform.TransformPoint(bulletSpawnPosition.localPosition); // Test with Enemy shooting.
                 projectileGO.transform.localRotation = Quaternion.Euler(90, 0, 0); //x = 90 because prefab's original x-value of Rotation is 90. 
                 projectileGO.GetComponent<Rigidbody>().velocity = Vector3.zero;
                 projectileGO.GetComponent<Rigidbody>().AddForce(transform.forward * projectileSpeed, ForceMode.Impulse);
