@@ -68,11 +68,11 @@ WheelCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3686605700581867323}
-  m_Center: {x: 0, y: 0, z: 0.15}
+  m_Center: {x: -0.15, y: 0, z: 0.15}
   m_Radius: 0.28
   m_SuspensionSpring:
-    spring: 35000
-    damper: 4500
+    spring: 100000
+    damper: 9000
     targetPosition: 0.5
   m_SuspensionDistance: 0.3
   m_ForceAppPointDistance: 0
@@ -85,10 +85,10 @@ WheelCollider:
     m_AsymptoteValue: 0.5
     m_Stiffness: 1
   m_SidewaysFriction:
-    m_ExtremumSlip: 0.2
+    m_ExtremumSlip: 0.7
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.75
+    m_AsymptoteValue: 5
     m_Stiffness: 1
   m_Enabled: 1
 --- !u!1 &3994895584415911806
@@ -129,7 +129,7 @@ WheelCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3994895584415911806}
-  m_Center: {x: 0, y: 0, z: 0.15}
+  m_Center: {x: 0.1, y: 0, z: 0.15}
   m_Radius: 0.28
   m_SuspensionSpring:
     spring: 35000
@@ -190,7 +190,7 @@ WheelCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6047415677403668887}
-  m_Center: {x: 0, y: 0, z: 0.15}
+  m_Center: {x: -0.1, y: 0, z: 0.15}
   m_Radius: 0.28
   m_SuspensionSpring:
     spring: 35000
@@ -260,7 +260,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.66026986, y: 0.4991219, z: 2.4869776}
+  m_Size: {x: 1.2026808, y: 0.4991219, z: 2.4869776}
   m_Center: {x: 0, y: 0.35735655, z: 0}
 --- !u!114 &6556757495769970000
 MonoBehaviour:
@@ -274,14 +274,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f36fb4394c8b1d4ea359a3e4d636f3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mass: 3000
+  mass: 2000
   maxHP: 100
   maxSpeed: 500
   carControl: 200
   motorForce: 1000
   reverseForce: 500
   breakForce: 800
-  maxSteerAngle: 15
+  maxSteerAngle: 20
   boxCollider: {fileID: 6556757495769970001}
   gunMountPosition: {fileID: 4134493352129251789}
   frontLeftWC: {fileID: 6556757497123340105}
@@ -814,11 +814,11 @@ WheelCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8844632993403561254}
-  m_Center: {x: 0, y: 0, z: 0.15}
+  m_Center: {x: 0.15, y: 0, z: 0.15}
   m_Radius: 0.28
   m_SuspensionSpring:
-    spring: 35000
-    damper: 4500
+    spring: 100000
+    damper: 9000
     targetPosition: 0.5
   m_SuspensionDistance: 0.3
   m_ForceAppPointDistance: 0
@@ -831,9 +831,9 @@ WheelCollider:
     m_AsymptoteValue: 0.5
     m_Stiffness: 1
   m_SidewaysFriction:
-    m_ExtremumSlip: 0.2
+    m_ExtremumSlip: 0.7
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.5
-    m_AsymptoteValue: 0.75
+    m_AsymptoteValue: 5
     m_Stiffness: 1
   m_Enabled: 1
