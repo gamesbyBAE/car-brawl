@@ -6,6 +6,7 @@ public class EnemyFire : Fire
 {
     [Header("Child Fields")]
     [SerializeField] Transform childPivot = default;
+    [SerializeField] int gunStatsToUse = default;
 
     [Header("Events to Subscribe")]
     [SerializeField] IntEventChannelSO fireRaisedBy = default;
@@ -16,7 +17,7 @@ public class EnemyFire : Fire
     {
         childPivotID = childPivot.transform.GetInstanceID();
         startFiring = false;
-        base.Initialise(0);
+        base.Initialise(gunStatsToUse);
     }
     private void OnEnable()
     {
