@@ -15,7 +15,7 @@ MonoBehaviour:
   gunPrefab: {fileID: 6686117170856671450, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
     type: 3}
   maxAmmo: 200
-  fireRate: 0.1
+  fireRate: 600
   damage: 25
   critChance: 10
   critDamage: 40
