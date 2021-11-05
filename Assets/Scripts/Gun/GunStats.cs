@@ -7,11 +7,13 @@ public class GunStats : ScriptableObject
 {
     [SerializeField] GameObject gunPrefab = default;
     [SerializeField] int maxAmmo = default;
+
+    [Tooltip("Number of bullets per minute")]
     [SerializeField] float fireRate = default;
+
     [SerializeField] int damage = default;
 
-    [Tooltip("Percentage bewteen 0 to 100")]
-    [Range(0,100)]
+    [Range(0,100), Tooltip("Percentage bewteen 0 to 100")]
     [SerializeField] int critChance = default;
     [SerializeField] int critDamage = default;
 
