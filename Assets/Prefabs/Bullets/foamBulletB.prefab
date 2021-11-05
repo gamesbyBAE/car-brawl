@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 6937821943595527823}
   m_Layer: 0
   m_Name: foamBulletB
-  m_TagString: Untagged
+  m_TagString: Bullet Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 5769589396567152710}
   m_Layer: 0
   m_Name: Sphere Bullets
-  m_TagString: Untagged
+  m_TagString: Bullet Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

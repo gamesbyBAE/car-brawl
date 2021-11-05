@@ -9,6 +9,8 @@ TagManager:
   - Large Ammo
   - Small HP
   - Large HP
+  - Bullet Player
+  - Bullet Enemy
   layers:
   - Default
   - TransparentFX
