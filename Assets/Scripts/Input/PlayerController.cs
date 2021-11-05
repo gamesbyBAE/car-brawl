@@ -118,7 +118,7 @@ public class PlayerController : MonoBehaviour
     }
     void Steering()
     {
-        currentSteerAngle = carData.MaxSteerAngle * Mathf.Atan(steerDirection.x / steerDirection.y);
+        currentSteerAngle = carData.MaxSteerAngle * Mathf.Atan2(steerDirection.x, steerDirection.y);
         carData.FrontLeftWC.steerAngle = currentSteerAngle;
         carData.FrontRightWC.steerAngle = currentSteerAngle;
     }
@@ -143,7 +143,11 @@ public class PlayerController : MonoBehaviour
         // Converting the negative value to positive since we don't want the tire
         // to overshoot maxSteerAngle & suddenly face opposite direction when
         // the joystick is pulled down.
-        dir.y = dir.y < 0 ? -dir.y : dir.y; 
+        if (dir.y < 0)
+        {
+            dir.x = dir.x < 0 ? -1 : 1;
+            dir.y = -dir.y;
+        }
 
         steerDirection = dir;
     }
