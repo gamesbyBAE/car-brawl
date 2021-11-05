@@ -5,7 +5,7 @@ using UnityEngine;
 public class BulletBehaviour : MonoBehaviour
 {
     [SerializeField] float lifeTime = default;
-    [SerializeField] StringVariableSO turretTag = default;
+    [SerializeField] StringVariableSO targetTag = default;
 
     [Header("Events to Raise")]
     [SerializeField] GameObjectEventChannelSO usedBullet = default;
@@ -18,12 +18,11 @@ public class BulletBehaviour : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag(turretTag.StringValue()))
+        if (other.CompareTag(targetTag.StringValue()))
         {
-            // Give damage to the Turret.
-
-            DisableBullet();
+            // Give damage to the target.
         }
+        DisableBullet();
     }
     void DisableBullet()
     {
