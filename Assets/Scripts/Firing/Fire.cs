@@ -9,14 +9,8 @@ public class Fire : MonoBehaviour
     [SerializeField] BulletPooler pool = default;
     [SerializeReference] GunStatsListVariableSO gunsList = default;
 
-    //[SerializeField] GunStats weaponStats = default;
-
-    [Header("Events to Raise")]
-    //[SerializeField] VoidEventChannelSO getProjectile = default;
-
     [Header("Events to Subscribe")]
     [SerializeField] BoolEventChannelSO isFiring = default;
-    [SerializeField] GameObjectEventChannelSO dequeuedProjectile = default;
     [SerializeField] IntEventChannelSO gunsListIndex = default;
 
     IEnumerator coroutine;
@@ -34,8 +28,6 @@ public class Fire : MonoBehaviour
         {
             isFiring.OnBoolValueRaised += ToFire;
         }
-        //dequeuedProjectile.OnGameObjectValueRaised += ReceiveProjectile;
-
         if (gunsListIndex != null)
         {
             gunsListIndex.OnIntValueRaised += Initialise;
@@ -47,7 +39,6 @@ public class Fire : MonoBehaviour
         {
             isFiring.OnBoolValueRaised -= ToFire;
         }
-        //dequeuedProjectile.OnGameObjectValueRaised -= ReceiveProjectile;
         if (gunsListIndex != null)
         {
             gunsListIndex.OnIntValueRaised -= Initialise;
@@ -86,22 +77,23 @@ public class Fire : MonoBehaviour
         {
             if (ammoCount > 0)
             {
-                //getProjectile.RaiseEvent();
                 projectileGO = pool.GetFromPool();
-                //yield return new WaitUntil(() => projectileGO != null);
+
                 BulletDamageCalculator();
 
-                projectileGO.transform.position = transform.TransformPoint(bulletSpawnPosition.localPosition); // Test with Enemy shooting.
+                projectileGO.transform.position = transform.TransformPoint(bulletSpawnPosition.localPosition);
                 projectileGO.transform.localRotation = Quaternion.Euler(90, 0, 0); //x = 90 because prefab's original x-value of Rotation is 90.
+               
                 Rigidbody projectileRB = projectileGO.GetComponent<Rigidbody>();
                 projectileRB.velocity = Vector3.zero;
                 projectileRB.AddForce(transform.forward * projectileSpeed, ForceMode.Impulse);
 
+                //If it is run on Enemy, then they have infinite ammo. Only decrease if Player.
                 if (playerBulletTag != null && projectileRB.CompareTag(playerBulletTag.StringValue()))
                 {
                     ammoCount -= 1;
                 }
-                projectileGO = null;
+
                 yield return waitTime;
             }
             else
@@ -122,11 +114,6 @@ public class Fire : MonoBehaviour
             damageToApply = gunsList.GunStatsList()[CurrentGunIndex].Damage;
         }
         projectileGO.GetComponent<BulletBehaviour>().Damage = damageToApply;
-    }
-
-    void ReceiveProjectile(GameObject go)
-    {
-        projectileGO = go;
     }
 
     void AmmoRefill(int val)
