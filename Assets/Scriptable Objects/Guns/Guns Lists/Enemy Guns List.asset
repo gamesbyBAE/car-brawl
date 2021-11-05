@@ -9,6 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 258b8a8dd9140d247bc9111f4420b187, type: 3}
-  m_Name: Get Player Bullet Event
+  m_Script: {fileID: 11500000, guid: 02efebcfeafad27479ea4f32ddcd38f3, type: 3}
+  m_Name: Enemy Guns List
   m_EditorClassIdentifier: 
+  gunStatsList:
+  - {fileID: 11400000, guid: fcaf50da59ab3d4488aa4149b5dc05b0, type: 2}
+  - {fileID: 11400000, guid: b86f9d252a7f94540a3b7646b6946628, type: 2}

@@ -9,8 +9,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02efebcfeafad27479ea4f32ddcd38f3, type: 3}
-  m_Name: Enemy Guns List
+  m_Script: {fileID: 11500000, guid: 37904c8f52cf2854c842215572b819ab, type: 3}
+  m_Name: HP Changed Event
   m_EditorClassIdentifier: 
-  gunStatsList:
-  - {fileID: 11400000, guid: fcaf50da59ab3d4488aa4149b5dc05b0, type: 2}
