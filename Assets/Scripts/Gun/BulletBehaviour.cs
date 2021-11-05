@@ -20,7 +20,7 @@ public class BulletBehaviour : MonoBehaviour
     {
         if (other.CompareTag(targetTag.StringValue()))
         {
-            // Give damage to the target.
+            other.GetComponent<HP>().ChangeHP(-Damage);
         }
         DisableBullet();
     }
