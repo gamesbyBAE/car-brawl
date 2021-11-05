@@ -4,21 +4,23 @@ public class HP : MonoBehaviour
 {
     [SerializeField] VoidEventChannelSO informDeath = default;
     public int MaxHP { get; set; }
-    public int CurrentHP { get; set; }
+    
+    int currentHP;
+    public int CurrentHP => currentHP;
 
     public virtual void Start()
     {
-        CurrentHP = MaxHP;
+        currentHP = MaxHP;
     }
 
     public virtual void ChangeHP(int val)
     {
-        CurrentHP += val;
-        if (CurrentHP > MaxHP)
+        currentHP += val;
+        if (currentHP > MaxHP)
         {
-            CurrentHP = MaxHP;
+            currentHP = MaxHP;
         }
-        else if (CurrentHP <= 0)
+        else if (currentHP <= 0)
         {
             informDeath.RaiseEvent();
             this.gameObject.SetActive(false);
