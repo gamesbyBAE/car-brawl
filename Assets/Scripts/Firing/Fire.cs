@@ -23,7 +23,6 @@ public class Fire : MonoBehaviour
     GameObject projectileGO;
     Transform bulletSpawnPosition;
     int ammoCount, damageToApply, currentGunIndex;
-    float rand;
 
     private void OnEnable()
     {
@@ -89,8 +88,7 @@ public class Fire : MonoBehaviour
 
     private void BulletDamageCalculator()
     {
-        rand = Random.value;
-        if (rand <= (gunsList.GunStatsList()[currentGunIndex].CritChance/100))
+        if (Random.value <= (gunsList.GunStatsList()[currentGunIndex].CritChance/100)) // Values between 0 & 1(inclusive).
         {
             damageToApply = gunsList.GunStatsList()[currentGunIndex].CritDamage;
         }
