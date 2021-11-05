@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4324428446755029489}
   - component: {fileID: 5769589396567152710}
   m_Layer: 0
-  m_Name: Sphere Bullets
+  m_Name: Enemy Bullet
   m_TagString: Bullet Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -126,5 +126,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lifeTime: 3
-  turretTag: {fileID: 11400000, guid: 4dc734a8d0c629d40a9f097525144328, type: 2}
-  usedBullet: {fileID: 11400000, guid: 0f1d8d072347d8042a47261808f243bf, type: 2}
+  targetTag: {fileID: 11400000, guid: 09910c70edf4cef43abdbc70c316b2f1, type: 2}
+  usedBullet: {fileID: 11400000, guid: ea3c53c2cd1961340ba2a659f3c573a0, type: 2}
