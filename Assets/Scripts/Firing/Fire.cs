@@ -40,9 +40,13 @@ public class Fire : MonoBehaviour
     void Initialise(int val)
     {
         currentGunIndex = val;
+
         bulletSpawnPosition = gunsList.GunStatsList()[currentGunIndex].GunPrefab.transform.GetChild(0).gameObject.transform;
 
-        waitTime = new WaitForSeconds(gunsList.GunStatsList()[currentGunIndex].FireRate);
+        //Simple unitary method to convert given firerate(bullets per minute) to
+        //after how many seconds of pause/suspension of the method next bullet can be fired.
+        waitTime = new WaitForSeconds(60/gunsList.GunStatsList()[currentGunIndex].FireRate);
+
         ammoCount = gunsList.GunStatsList()[currentGunIndex].MaxAmmo;
     }
 
