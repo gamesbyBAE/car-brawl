@@ -6,7 +6,7 @@ public class Fire : MonoBehaviour
 {
     [SerializeField] float projectileSpeed = default;
     [SerializeField] StringVariableSO playerBulletTag = default;
-    [SerializeField] BulletPooler pool = default;
+    [SerializeField] Pooler bulletsPool = default;
     [SerializeReference] GunStatsListVariableSO gunsList = default;
 
     [Header("Events to Subscribe")]
@@ -77,7 +77,7 @@ public class Fire : MonoBehaviour
         {
             if (ammoCount > 0)
             {
-                projectileGO = pool.GetFromPool();
+                projectileGO = bulletsPool.GetFromPool();
 
                 BulletDamageCalculator();
 
