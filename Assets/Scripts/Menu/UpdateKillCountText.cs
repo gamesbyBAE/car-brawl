@@ -1,5 +1,9 @@
 using UnityEngine;
 using TMPro;
+
+/// <summary>
+/// Updates the text values of kill counter in the Game Over Menu.
+/// </summary>
 public class UpdateKillCountText : MonoBehaviour
 {
     [Header("Events to Raise")]

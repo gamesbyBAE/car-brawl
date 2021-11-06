@@ -1,5 +1,9 @@
 using UnityEngine;
 
+/// <summary>
+/// Keeps a track of how many turrets have been destroyed.
+/// Raises a game over event if all the turrets have been destroyed.
+/// </summary>
 public class DeathCounter : MonoBehaviour
 {
     [SerializeField] GameObject turretsHolder = default;

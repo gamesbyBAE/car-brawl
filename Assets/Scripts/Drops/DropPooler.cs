@@ -1,7 +1,10 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Pools different drops, takes out from as well as
+/// puts them back in their respective pools.
+/// </summary>
 public class DropPooler : MonoBehaviour
 {
     [SerializeField] int eachDropCount = 5;

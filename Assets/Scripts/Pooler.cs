@@ -1,6 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Pools game object, takes out from as well as
+/// puts them back in pool.
+/// </summary>
 public class Pooler : MonoBehaviour
 {
     [SerializeField] GameObject poolingPrefab = default;

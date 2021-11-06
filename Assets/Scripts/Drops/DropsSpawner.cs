@@ -1,9 +1,11 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+/// <summary>
+/// Spawns crates in empty places at regular intervals.
+/// When crates are destroyed, places the drops in that position.
+/// </summary>
 public class DropsSpawner : MonoBehaviour
 {
     [SerializeField] Pooler cratesPool = default;
@@ -71,13 +73,13 @@ public class DropsSpawner : MonoBehaviour
     }
     private void OnEnable()
     {
-        cratePos.OnVector2ValueRaised += SetDropPos;
+        cratePos.OnVector2ValueRaised += StoreCratePos;
         newDropGO.OnGameObjectValueRaised += SpawnDrop;
         usedDropGO.OnGameObjectValueRaised += DecreaseActiveDropCount;
     }
     private void OnDisable()
     {
-        cratePos.OnVector2ValueRaised -= SetDropPos;
+        cratePos.OnVector2ValueRaised -= StoreCratePos;
         newDropGO.OnGameObjectValueRaised -= SpawnDrop;
         usedDropGO.OnGameObjectValueRaised -= DecreaseActiveDropCount;
 
@@ -129,16 +131,21 @@ public class DropsSpawner : MonoBehaviour
         return Vector3.zero;
     }
 
-    void SpawnDrop(GameObject go)
-    {
-        go.transform.position = new Vector3(newDropPos.x, 0, newDropPos.y);
-    }
-    void SetDropPos(Vector2 val)
+    //Stores Crate's position when it has been destroyed by the player.
+    //Raises an event to get a new Drop game object.
+    void StoreCratePos(Vector2 val)
     {
         newDropPos = val;
         getDropGO.RaiseEvent();
     }
 
+    //Updates the position of the received Drop game object.
+    void SpawnDrop(GameObject go)
+    {
+        go.transform.position = new Vector3(newDropPos.x, 0, newDropPos.y);
+    }
+
+    // Decrements the counter when the Drop has been picked up by the Player.
     void DecreaseActiveDropCount(GameObject go)
     {
         activeDropsCount -= 1;
