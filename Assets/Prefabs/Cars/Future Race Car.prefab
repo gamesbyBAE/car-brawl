@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 742242662254590813}
   - component: {fileID: 3750500155003244392}
   m_Layer: 0
-  m_Name: raceFuture
+  m_Name: Future Race Car
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

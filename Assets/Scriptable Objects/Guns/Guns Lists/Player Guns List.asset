@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Player Guns List
   m_EditorClassIdentifier: 
   gunStatsList:
+  - {fileID: 11400000, guid: 6ee9e599a58642f43acdf93359817461, type: 2}
   - {fileID: 11400000, guid: 3fab6114bbd0b0942a78ed4cc6ec21b8, type: 2}
