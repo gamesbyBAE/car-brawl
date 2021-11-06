@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class BulletBehaviour : MonoBehaviour
@@ -17,7 +15,7 @@ public class BulletBehaviour : MonoBehaviour
     {
         Invoke("DisableBullet", lifeTime);
     }
-    private void OnCollisionEnter(Collision collision)
+    public virtual void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag(targetTag.StringValue()))
         {
