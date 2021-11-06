@@ -113,9 +113,9 @@ public class DropsSpawner : MonoBehaviour
         {
             float xPos = Random.Range(xPosMin, xPosMax);
             float zPos = Random.Range(zPosMin, zPosMax);
-            newPosition = new Vector3(xPos, 0, zPos);// Make it local
+            newPosition = new Vector3(xPos, 0, zPos); //Can make it local if OnDrawGizmos is not being used.
 
-            // Checks if any other GOs on layer, 'Non-Overlap' collide/overlap with the sphere of radius 'spawnPositionCheckerRadius'
+            // Checks if any other GOs on layer, 'Default' collide/overlap with the sphere of radius 'spawnPositionCheckerRadius'
             // at the new randomly generated position, 'newPosition'.
             Collider[] collisionCheck = new Collider[1];
             int overlapCount = Physics.OverlapSphereNonAlloc(newPosition, spawnPositionCheckerRadius, collisionCheck, collisionLayerMask); // Generates no garbage unlike OverlapSphere.
@@ -148,9 +148,13 @@ public class DropsSpawner : MonoBehaviour
         }
     }
 
-    private void OnDrawGizmos()
+    //To visualise the sphere created to check if the space is empty in 
+    //GetSpawnPosition method.
+    //To make it work declare 'newPosition' globally rather than locally
+    //in Line-116.
+    /*private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(newPosition, spawnPositionCheckerRadius);
-    }
+    }*/
 }
