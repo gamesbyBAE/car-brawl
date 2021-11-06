@@ -10,17 +10,15 @@ public class TrackPlayer : MonoBehaviour
 {
     [SerializeField] StringVariableSO playerTag = default;
 
-    [SerializeField] IntEventChannelSO thisInstanceID = default;
-
     bool trackPlayer;
     GameObject playerGO;
-    int instanceID;
+    EnemyShoot enemyShoot;
 
     private void Start()
     {
         trackPlayer = false;
         playerGO = null;
-        instanceID = transform.GetInstanceID();
+        enemyShoot = GetComponentInChildren<EnemyShoot>();
     }
 
     private void Update()
@@ -41,7 +39,7 @@ public class TrackPlayer : MonoBehaviour
             }
 
             trackPlayer = true;
-            thisInstanceID.RaiseEvent(instanceID);
+            enemyShoot.StartFiring = true;
         }
     }
 
@@ -50,7 +48,7 @@ public class TrackPlayer : MonoBehaviour
         if (other.CompareTag(playerTag.StringValue()))
         {
             trackPlayer = false;
-            thisInstanceID.RaiseEvent(instanceID);
+            enemyShoot.StartFiring = false;
         }
     }
 }

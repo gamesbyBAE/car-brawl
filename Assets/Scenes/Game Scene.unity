@@ -152,6 +152,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.991, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
+  - {fileID: 1728865691}
   - {fileID: 543450651838777579}
   m_Father: {fileID: 543450652933846326}
   m_RootOrder: 0
@@ -169,7 +170,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerTag: {fileID: 11400000, guid: 09910c70edf4cef43abdbc70c316b2f1, type: 2}
-  thisInstanceID: {fileID: 11400000, guid: 40058a3a2ba0aa9478e6b81034aafb71, type: 2}
 --- !u!135 &58545214
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -188,7 +188,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    m_TransformParent: {fileID: 543450651838777579}
+    m_TransformParent: {fileID: 58545212}
     m_Modifications:
     - target: {fileID: 6305616210641642080, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
         type: 3}
@@ -198,32 +198,32 @@ PrefabInstance:
     - target: {fileID: 6305616210641642080, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.4785396
+      value: 0.5943274
       objectReference: {fileID: 0}
     - target: {fileID: 6305616210641642080, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.4785396
+      value: 0.5943274
       objectReference: {fileID: 0}
     - target: {fileID: 6305616210641642080, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.4785396
+      value: 0.5943274
       objectReference: {fileID: 0}
     - target: {fileID: 6305616210641642080, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.02022473
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6305616210641642080, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.28089878
+      value: -0.042081654
       objectReference: {fileID: 0}
     - target: {fileID: 6305616210641642080, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.327
+      value: 0.23344411
       objectReference: {fileID: 0}
     - target: {fileID: 6305616210641642080, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
         type: 3}
@@ -233,17 +233,17 @@ PrefabInstance:
     - target: {fileID: 6305616210641642080, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 6305616210641642080, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 6305616210641642080, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 6305616210641642080, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
         type: 3}
@@ -2253,7 +2253,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerTag: {fileID: 11400000, guid: 09910c70edf4cef43abdbc70c316b2f1, type: 2}
-  thisInstanceID: {fileID: 11400000, guid: 40058a3a2ba0aa9478e6b81034aafb71, type: 2}
 --- !u!135 &669687472
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2552,7 +2551,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 758123974}
-  m_LocalRotation: {x: 0.29604107, y: -0.0047652223, z: 0.0014769232, w: 0.9551622}
+  m_LocalRotation: {x: 0.29604104, y: -0.004765195, z: 0.0014769146, w: 0.9551622}
   m_LocalPosition: {x: 0.09000239, y: 6.185784, z: -9.020013}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
@@ -2942,7 +2941,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
-  m_LocalRotation: {x: 0.29604107, y: -0.0047652223, z: 0.0014769232, w: 0.9551622}
+  m_LocalRotation: {x: 0.29604104, y: -0.004765195, z: 0.0014769146, w: 0.9551622}
   m_LocalPosition: {x: 0.09000239, y: 6.185784, z: -9.020013}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
@@ -3990,7 +3989,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1185814069}
   - component: {fileID: 1185814072}
-  - component: {fileID: 1185814070}
+  - component: {fileID: 1185814071}
   m_Layer: 0
   m_Name: Gun
   m_TagString: Player
@@ -4013,7 +4012,7 @@ Transform:
   m_Father: {fileID: 207864428}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1185814070
+--- !u!114 &1185814071
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4022,15 +4021,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 1185814068}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f27798d61d3490446a6ab6f1667f5e1c, type: 3}
+  m_Script: {fileID: 11500000, guid: 33ee4cb5471afe648837307ce39d6738, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   projectileSpeed: 30
-  playerBulletTag: {fileID: 11400000, guid: 05b88ab2cf83fb64e8aa7dd5bea29af7, type: 2}
+  infiniteAmmo: 0
   bulletsPool: {fileID: 366954491}
   gunsList: {fileID: 11400000, guid: 7b0655fc97f1f4649be9cc0d11f20d8a, type: 2}
   isFiring: {fileID: 11400000, guid: 0b78d345fc89905419064ccce2a279e2, type: 2}
   gunsListIndex: {fileID: 11400000, guid: 70e9b221f5a8ed44ebfa8755de7fc89c, type: 2}
+  pickedAmmoValueEvent: {fileID: 11400000, guid: c5a8ae9500641d744a72c169c3090046,
+    type: 2}
 --- !u!114 &1185814072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4330,18 +4331,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1313992614}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a87fdf33a99599a48a56ff98e8b10bce, type: 3}
+  m_Script: {fileID: 11500000, guid: 1707555a59591104c9dd328bdd5f2551, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   projectileSpeed: 30
-  playerBulletTag: {fileID: 0}
+  infiniteAmmo: 1
   bulletsPool: {fileID: 1873347275}
   gunsList: {fileID: 11400000, guid: a7b1db55b18597c40853c8abdd857968, type: 2}
-  isFiring: {fileID: 0}
-  gunsListIndex: {fileID: 0}
-  childPivot: {fileID: 58545212}
-  gunStatsToUse: 0
-  fireRaisedBy: {fileID: 11400000, guid: 40058a3a2ba0aa9478e6b81034aafb71, type: 2}
+  gunListIndex: 0
 --- !u!1 &1330120414
 GameObject:
   m_ObjectHideFlags: 3
@@ -6553,10 +6550,9 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.008129718, y: -0.15499431, z: 0.102}
   m_LocalScale: {x: 0.4019692, y: 0.4019692, z: 0.4019692}
-  m_Children:
-  - {fileID: 1728865691}
+  m_Children: []
   m_Father: {fileID: 58545212}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &543450652933846326
 Transform:
