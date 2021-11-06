@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Cars List
   m_EditorClassIdentifier: 
   gameObjectList:
+  - {fileID: 1744121148197450781, guid: 96d3b489ce171da468d17b9033117918, type: 3}
   - {fileID: 6214723280567011402, guid: 0eca486a5e025c9428ef900651a53379, type: 3}
