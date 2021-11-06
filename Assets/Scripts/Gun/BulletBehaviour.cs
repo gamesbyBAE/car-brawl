@@ -4,23 +4,24 @@ using UnityEngine;
 
 public class BulletBehaviour : MonoBehaviour
 {
+    [Tooltip("How long the bullet stays active before it's deactivated.")]
     [SerializeField] float lifeTime = default;
+
     [SerializeField] StringVariableSO targetTag = default;
 
     [Header("Events to Raise")]
-    [SerializeField] GameObjectEventChannelSO usedBullet = default;
+    [SerializeField] GameObjectEventChannelSO usedBullet = default; //To put back it in the pool.
 
     public int Damage { get; set; }
     private void OnEnable()
     {
         Invoke("DisableBullet", lifeTime);
     }
-
-    private void OnTriggerEnter(Collider other)
+    private void OnCollisionEnter(Collision collision)
     {
-        if (other.CompareTag(targetTag.StringValue()))
+        if (collision.gameObject.CompareTag(targetTag.StringValue()))
         {
-            other.GetComponent<HP>().ChangeHP(-Damage);
+            collision.gameObject.GetComponent<HP>().ChangeHP(-Damage);
         }
         DisableBullet();
     }
