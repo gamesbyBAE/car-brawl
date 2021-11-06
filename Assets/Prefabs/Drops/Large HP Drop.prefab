@@ -108,5 +108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea7a6496969fd264cb8dba9ea8c5f93b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dropValue: 100
   playerTag: {fileID: 11400000, guid: 09910c70edf4cef43abdbc70c316b2f1, type: 2}
   usedAbility: {fileID: 11400000, guid: 6c0c41d5e01858347b460a6216f652fe, type: 2}
+  pickedDropValue: {fileID: 11400000, guid: 00829dbd3b299e24f8088e63bcd50383, type: 2}

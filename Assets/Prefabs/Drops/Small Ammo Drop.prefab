@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 1551225426835969511}
   m_Layer: 0
   m_Name: Small Ammo Drop
-  m_TagString: Small HP
+  m_TagString: Small Ammo
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -108,5 +108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea7a6496969fd264cb8dba9ea8c5f93b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dropValue: 50
   playerTag: {fileID: 11400000, guid: 09910c70edf4cef43abdbc70c316b2f1, type: 2}
   usedAbility: {fileID: 11400000, guid: 6c0c41d5e01858347b460a6216f652fe, type: 2}
+  pickedDropValue: {fileID: 11400000, guid: c5a8ae9500641d744a72c169c3090046, type: 2}
