@@ -37,7 +37,6 @@ public class PlayerShoot : Shoot
         if(!ammoCountMap.ContainsKey(val))
         {
             ammoCountMap[val] = gunsList.GunStatsList()[val].MaxAmmo;
-            Debug.Log(ammoCountMap.TryGetValue(val, out int ammo));
         }
 
         // Updates the value with latest ammo left in Dictionary on gun switch.
