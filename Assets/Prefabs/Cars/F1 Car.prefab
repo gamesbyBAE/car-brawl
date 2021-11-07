@@ -28,7 +28,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 6734272638949806832}
-  m_RootOrder: 3
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3686605700581867323
 GameObject:
@@ -242,10 +242,10 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
+  - {fileID: 4134493352129251789}
   - {fileID: 8382992606532964388}
   - {fileID: 6556757496268194408}
   - {fileID: 6556757497768284952}
-  - {fileID: 4134493352129251789}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -490,7 +490,7 @@ Transform:
   - {fileID: 6556757496087910987}
   - {fileID: 6556757497815779463}
   m_Father: {fileID: 6734272638949806832}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6556757497529288324
 GameObject:
@@ -607,7 +607,7 @@ Transform:
   - {fileID: 4223677629306248165}
   - {fileID: 6507008090494148315}
   m_Father: {fileID: 6734272638949806832}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6556757497815779462
 GameObject:
@@ -722,7 +722,7 @@ Transform:
   m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
   m_Children: []
   m_Father: {fileID: 6734272638949806832}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7006534012380514557
 MeshFilter:
