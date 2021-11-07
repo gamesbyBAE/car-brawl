@@ -21,11 +21,14 @@ public class CarStatsVisualiser : MonoBehaviour
     private void OnEnable()
     {
         carIndexEvent.OnIntValueRaised += UpdateInfo;
-        UpdateInfo(UserSelection.Instance.CarIndex);
     }
     private void OnDisable()
     {
-        carIndexEvent.OnIntValueRaised += UpdateInfo;
+        carIndexEvent.OnIntValueRaised -= UpdateInfo;
+    }
+    private void Start()
+    {
+        UpdateInfo(UserSelection.Instance.CarIndex);
     }
     private void UpdateInfo(int val)
     {
