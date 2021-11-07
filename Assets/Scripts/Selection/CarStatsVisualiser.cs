@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -30,9 +27,12 @@ public class CarStatsVisualiser : MonoBehaviour
     {
         carIndexEvent.OnIntValueRaised += UpdateInfo;
     }
-    private void UpdateInfo(int arg0)
+    private void UpdateInfo(int val)
     {
-        CarData currentCar = carsList.GameObjectList()[arg0].GetComponent<CarData>();
+        CarData currentCar = carsList.GameObjectList()[val].GetComponent<CarData>();
+
         hpFillImage.fillAmount = (float)currentCar.CarMaxHP / maxHPValue;
+        speedFillImage.fillAmount = (float)currentCar.MaxSpeed / maxSpeedValue;
+        controlFillImage.fillAmount = (float)currentCar.CarControl / maxControlValue;
     }
 }
