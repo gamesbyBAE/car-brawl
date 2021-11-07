@@ -19,9 +19,9 @@ public class SpawnInformer : MonoBehaviour
         selectedCarIndex = 0;
         selectedGunIndex = 0;
 
-        carsListIndex.RaiseEvent(selectedCarIndex);
-        carMaxHP.RaiseEvent(carsList.GameObjectList()[selectedCarIndex].GetComponent<CarData>().CarMaxHP);
+        carsListIndex.RaiseEvent(UserSelection.Instance.CarIndex);
+        carMaxHP.RaiseEvent(carsList.GameObjectList()[UserSelection.Instance.CarIndex].GetComponent<CarData>().CarMaxHP);
 
-        gunsListIndex.RaiseEvent(selectedGunIndex);
+        gunsListIndex.RaiseEvent(UserSelection.Instance.Gun1Index);
     }
 }
