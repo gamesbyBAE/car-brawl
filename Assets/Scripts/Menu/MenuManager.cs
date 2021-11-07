@@ -43,6 +43,8 @@ public class MenuManager : MonoBehaviour
         canvas.enabled = true;
         gameOverMenu.SetActive(true);
         pauseMenu.SetActive(false);
+
+        Time.timeScale = 0;
     }
 
     void PauseUnpause()
