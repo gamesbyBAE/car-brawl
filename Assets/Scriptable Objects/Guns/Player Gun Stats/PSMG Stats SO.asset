@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fd348318b978b3646bf6c0595a8cf8a0, type: 3}
-  m_Name: EBlaster2 Stats SO
+  m_Name: PSMG Stats SO
   m_EditorClassIdentifier: 
-  gunPrefab: {fileID: 6686117170856671450, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
+  gunPrefab: {fileID: 6407319449013543286, guid: fda48a8300d479a4590fbe87d6ded945,
     type: 3}
   maxAmmo: 200
   fireRate: 600
-  damage: 10
-  critChance: 0
-  critDamage: 0
+  damage: 20
+  critChance: 30
+  critDamage: 40

@@ -9,13 +9,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd348318b978b3646bf6c0595a8cf8a0, type: 3}
-  m_Name: EBlaster1 Stats SO
+  m_Script: {fileID: 11500000, guid: 37904c8f52cf2854c842215572b819ab, type: 3}
+  m_Name: Use Gun Number Event
   m_EditorClassIdentifier: 
-  gunPrefab: {fileID: 6686117170856671450, guid: 7324dfc7ce9a10643864bc1bcfaad0b7,
-    type: 3}
-  maxAmmo: 200
-  fireRate: 30
-  damage: 10
-  critChance: 0
-  critDamage: 0

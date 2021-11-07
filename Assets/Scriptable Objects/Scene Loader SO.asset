@@ -17,3 +17,4 @@ MonoBehaviour:
   startGameEvent: {fileID: 11400000, guid: 12ff2a7068d9c2a438b0967740e6c208, type: 2}
   homeSceneEvent: {fileID: 11400000, guid: 4822e0ed8624922479032bc79e4956b1, type: 2}
   restartLevelEvent: {fileID: 11400000, guid: aea8a3c328b4bdb44806df73007c463d, type: 2}
+  quitEvent: {fileID: 11400000, guid: 9d51e54bf26d4564a87d0c75faa04fe0, type: 2}
