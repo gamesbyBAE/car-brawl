@@ -57,5 +57,6 @@ public class PlayerShoot : Shoot
     {
         ammoCount += val;
         ammoCount = Mathf.Clamp(ammoCount, val, gunsList.GunStatsList()[prevGunIndex].MaxAmmo);
+        base.ammoCountEvent.RaiseEvent(ammoCount);
     }
 }
