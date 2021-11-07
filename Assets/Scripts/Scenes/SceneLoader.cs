@@ -24,33 +24,42 @@ public class SceneLoader : ScriptableObject
     [SerializeField] VoidEventChannelSO startGameEvent = default;
     [SerializeField] VoidEventChannelSO homeSceneEvent = default;
     [SerializeField] VoidEventChannelSO restartLevelEvent = default;
+    [SerializeField] VoidEventChannelSO quitEvent = default;
 
     private void OnEnable()
     {
         startGameEvent.OnVoidEventRaised += PlayGame;
         homeSceneEvent.OnVoidEventRaised += HomeScene;
         restartLevelEvent.OnVoidEventRaised += RestartLevel;
+        quitEvent.OnVoidEventRaised += QuitGame;
     }
     private void OnDisable()
     {
         startGameEvent.OnVoidEventRaised -= PlayGame;
         homeSceneEvent.OnVoidEventRaised -= HomeScene;
         restartLevelEvent.OnVoidEventRaised -= RestartLevel;
+        quitEvent.OnVoidEventRaised -= QuitGame;
     }
 
-    // Loads the latest unlocked level.
-    // Currently loads Lvl 1.
     void PlayGame()
     {
+        Time.timeScale = 1;
         SceneManager.LoadSceneAsync(gameSceneName);
     }
     void HomeScene()
     {
+        Time.timeScale = 1;
         SceneManager.LoadScene(homeSceneName);
     }
 
     void RestartLevel()
     {
+        Time.timeScale = 1;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    void QuitGame()
+    {
+        Application.Quit();
     }
 }
