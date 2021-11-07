@@ -12,6 +12,8 @@ public class Shoot : MonoBehaviour
     [SerializeField] Pooler bulletsPool = default;
     [SerializeField] protected GunStatsListVariableSO gunsList = default;
 
+    [SerializeField] protected IntEventChannelSO ammoCountEvent = default;
+
 
     IEnumerator coroutine;
     WaitForSeconds waitTime;
@@ -68,6 +70,7 @@ public class Shoot : MonoBehaviour
                 if (!infiniteAmmo)
                 {
                     ammoCount -= 1;
+                    ammoCountEvent.RaiseEvent(ammoCount);
                 }
 
                 yield return waitTime;
