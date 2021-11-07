@@ -55,7 +55,8 @@ public class PlayerController : MonoBehaviour
     }*/
     void InitialiseValues(int val)
     {
-        GameObject carGO = Instantiate(carsList.GameObjectList()[val], transform); //TO-DO: Assign dynamically later
+        GameObject carGO = Instantiate(carsList.GameObjectList()[val], transform);
+        carGO.SetActive(true);
         carData = carGO.GetComponent<CarData>();
 
         rb = GetComponent<Rigidbody>();
