@@ -16,6 +16,6 @@ MonoBehaviour:
     type: 3}
   maxAmmo: 100
   fireRate: 200
-  damage: 25
+  damage: 40
   critChance: 10
-  critDamage: 50
+  critDamage: 60

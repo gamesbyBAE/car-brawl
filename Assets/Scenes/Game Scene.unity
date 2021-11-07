@@ -97,7 +97,8 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: 7fe15387fb655cf41bdef651c553c67f,
+    type: 2}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -2347,7 +2348,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 758123974}
-  m_LocalRotation: {x: 0.30861047, y: -0.28179643, z: 0.09626734, w: 0.9033731}
+  m_LocalRotation: {x: 0.30861044, y: -0.2817964, z: 0.09626732, w: 0.9033731}
   m_LocalPosition: {x: 4.05, y: 5.51, z: -5.86}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
@@ -2811,7 +2812,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
-  m_LocalRotation: {x: 0.30861047, y: -0.28179643, z: 0.09626734, w: 0.9033731}
+  m_LocalRotation: {x: 0.30861044, y: -0.2817964, z: 0.09626732, w: 0.9033731}
   m_LocalPosition: {x: 4.05, y: 5.51, z: -5.86}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
