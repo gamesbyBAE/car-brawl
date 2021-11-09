@@ -10,6 +10,7 @@ public class AmmoTracker : MonoBehaviour
     [SerializeField] IntEventChannelSO ammoCount = default;
 
     TextMeshProUGUI ammoText;
+    int gunIndex;
 
     private void Start()
     {
@@ -17,13 +18,16 @@ public class AmmoTracker : MonoBehaviour
 
         if (isGun1)
         {
-            ammoText.SetText("{0}/{1}", gunsList.GunStatsList()[UserSelection.Instance.Gun1Index].MaxAmmo, gunsList.GunStatsList()[UserSelection.Instance.Gun1Index].MaxAmmo);
+            gunIndex = UserSelection.Instance.Gun1Index;
             ToTrack(true);
         }
         else
         {
-            ammoText.SetText("{0}/{1}", gunsList.GunStatsList()[UserSelection.Instance.Gun2Index].MaxAmmo, gunsList.GunStatsList()[UserSelection.Instance.Gun2Index].MaxAmmo);
+            gunIndex = UserSelection.Instance.Gun2Index;
         }
+
+        ammoText.SetText("{0}/{1}", gunsList.GunStatsList()[gunIndex].MaxAmmo, gunsList.GunStatsList()[gunIndex].MaxAmmo);
+
     }
     public void ToTrack(bool val)
     {
@@ -39,13 +43,6 @@ public class AmmoTracker : MonoBehaviour
 
     void UpdateText(int val)
     {
-        if (isGun1)
-        {
-            ammoText.SetText("{0}/{1}", val, gunsList.GunStatsList()[UserSelection.Instance.Gun1Index].MaxAmmo);
-        }
-        else
-        {
-            ammoText.SetText("{0}/{1}", val, gunsList.GunStatsList()[UserSelection.Instance.Gun2Index].MaxAmmo);
-        }
+        ammoText.SetText("{0}/{1}", val, gunsList.GunStatsList()[gunIndex].MaxAmmo);
     }
 }
