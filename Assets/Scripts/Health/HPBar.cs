@@ -4,6 +4,7 @@ using UnityEngine.UI;
 public class HPBar : MonoBehaviour
 {
     [SerializeField] Image fillImage = default;
+    [SerializeField] GOListVariableSO carsList = default;
 
     [Header("Events to Subscribe")]
     [SerializeField] IntEventChannelSO carMaxHP = default;
@@ -23,7 +24,7 @@ public class HPBar : MonoBehaviour
 
     void ReceiveMaxHP(int val)
     {
-        maxHP = val;
+        maxHP = carsList.GameObjectList()[val].GetComponent<CarData>().CarMaxHP;
         fillImage.fillAmount = 1;
     }
 
