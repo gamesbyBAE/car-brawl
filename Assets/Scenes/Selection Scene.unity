@@ -8867,9 +8867,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   carsList: {fileID: 11400000, guid: cb491f5cfee39fc4cb264094b6429e4a, type: 2}
-  maxHPValue: 200
+  maxHPValue: 250
   maxSpeedValue: 500
-  maxControlValue: 200
+  maxControlValue: 350
   hpFillImage: {fileID: 1761580874}
   speedFillImage: {fileID: 751564877}
   controlFillImage: {fileID: 2059409412}

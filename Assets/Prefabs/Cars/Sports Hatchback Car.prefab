@@ -239,8 +239,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mass: 4000
-  maxHP: 100
-  maxSpeed: 200
+  maxHP: 150
+  maxSpeed: 250
   carControl: 250
   motorForce: 1500
   reverseForce: 800

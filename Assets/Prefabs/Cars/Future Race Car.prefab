@@ -148,7 +148,7 @@ MonoBehaviour:
   mass: 2000
   maxHP: 100
   maxSpeed: 500
-  carControl: 200
+  carControl: 100
   motorForce: 1000
   reverseForce: 500
   breakForce: 800
