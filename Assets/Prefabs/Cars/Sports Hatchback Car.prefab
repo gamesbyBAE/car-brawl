@@ -154,7 +154,7 @@ WheelCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 948914371354145788}
-  m_Center: {x: -0.2, y: 0.15, z: 0}
+  m_Center: {x: 0, y: 0.15, z: 0}
   m_Radius: 0.29
   m_SuspensionSpring:
     spring: 35000
@@ -294,7 +294,7 @@ WheelCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1580297669727855910}
-  m_Center: {x: 0.2, y: 0.15, z: 0}
+  m_Center: {x: 0, y: 0.15, z: 0}
   m_Radius: 0.29
   m_SuspensionSpring:
     spring: 35000
@@ -619,7 +619,7 @@ WheelCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5293505677197946470}
-  m_Center: {x: 0.2, y: 0.15, z: 0}
+  m_Center: {x: 0, y: 0.15, z: 0}
   m_Radius: 0.29
   m_SuspensionSpring:
     spring: 150000
@@ -874,7 +874,7 @@ WheelCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8438875986381076648}
-  m_Center: {x: -0.2, y: 0.15, z: 0}
+  m_Center: {x: 0, y: 0.15, z: 0}
   m_Radius: 0.29
   m_SuspensionSpring:
     spring: 150000
