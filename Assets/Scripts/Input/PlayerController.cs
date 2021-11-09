@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using TMPro;
 
 /// <summary>
 /// Handles accelerating, breaking and steering of the car.
@@ -10,13 +7,15 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] GOListVariableSO carsList = default;
 
+    [Header("Events to Raise")]
+    [SerializeField] IntEventChannelSO carsListIndex = default;
+    
     [Header("Events to Subscribe")]
     [SerializeField] Vector2EventChannelSO directionValueEvent = default;
     [SerializeField] BoolEventChannelSO isBreakingValueEvent = default;
     [SerializeField] BoolEventChannelSO isAcceleratingValueEvent = default;
-    [SerializeField] IntEventChannelSO carsListIndex = default;
 
-    CarData carData; // Need to assign on runtime according to car selected by the user.
+    CarData carData;
     bool isBreaking, isAccelerating;
     Vector2 steerDirection;
     float currentSteerAngle;
@@ -28,16 +27,19 @@ public class PlayerController : MonoBehaviour
         directionValueEvent.OnVector2ValueRaised += Direction;
         isAcceleratingValueEvent.OnBoolValueRaised += Accelerating;
         isBreakingValueEvent.OnBoolValueRaised += Breaking;
-        carsListIndex.OnIntValueRaised += InitialiseValues;
     }
     private void OnDisable()
     {
         directionValueEvent.OnVector2ValueRaised -= Direction;
         isAcceleratingValueEvent.OnBoolValueRaised -= Accelerating;
         isBreakingValueEvent.OnBoolValueRaised -= Breaking;
-        carsListIndex.OnIntValueRaised -= InitialiseValues;
     }
 
+    private void Start()
+    {
+        carsListIndex.RaiseEvent(UserSelection.Instance.CarIndex);
+        InitialiseValues(UserSelection.Instance.CarIndex);
+    }
     void InitialiseValues(int val)
     {
         GameObject carGO = Instantiate(carsList.GameObjectList()[val], transform);
