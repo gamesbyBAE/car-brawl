@@ -61,6 +61,7 @@ public class PlayerController : MonoBehaviour
 
         rb = GetComponent<Rigidbody>();
         rb.mass = carData.Mass;
+        rb.centerOfMass = Vector3.zero;
 
         wheelRadius = carData.BackLeftWC.radius;
 

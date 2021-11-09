@@ -1,6 +1,9 @@
 using UnityEngine;
 using TMPro;
 
+/// <summary>
+/// Updates the ammo count text of gun buttons.
+/// </summary>
 public class AmmoTracker : MonoBehaviour
 {
     [SerializeField] GunStatsListVariableSO gunsList = default;
