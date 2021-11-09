@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 /// <summary>
 /// Handles accelerating, breaking and steering of the car.
@@ -16,9 +17,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] IntEventChannelSO carsListIndex = default;
 
     CarData carData; // Need to assign on runtime according to car selected by the user.
-    bool isBreaking, isAccelerating, isReversing;
+    bool isBreaking, isAccelerating;
     Vector2 steerDirection;
-    float currentSteerAngle, wheelRadius;
+    float currentSteerAngle;
     Rigidbody rb;
     BoxCollider boxCollider;
 
@@ -36,23 +37,7 @@ public class PlayerController : MonoBehaviour
         isBreakingValueEvent.OnBoolValueRaised -= Breaking;
         carsListIndex.OnIntValueRaised -= InitialiseValues;
     }
-    /*private void Start()
-    {
-        GameObject carGO = Instantiate(carsList.GameObjectList()[0], transform); //TO-DO: Assign dynamically later
-        carData = carGO.GetComponent<CarData>();
 
-        rb = GetComponent<Rigidbody>();
-        rb.mass = carData.Mass;
-
-        wheelRadius = carData.BackLeftWC.radius;
-
-        //Replicates the box collider of the car model
-        //and disables from the car.
-        boxCollider = GetComponent<BoxCollider>();
-        boxCollider.size = carData.CarCollider.size;
-        boxCollider.center = carData.CarCollider.center;
-        carData.CarCollider.enabled = false;
-    }*/
     void InitialiseValues(int val)
     {
         GameObject carGO = Instantiate(carsList.GameObjectList()[val], transform);
@@ -63,8 +48,6 @@ public class PlayerController : MonoBehaviour
         rb.mass = carData.Mass;
         rb.centerOfMass = Vector3.zero;
 
-        wheelRadius = carData.BackLeftWC.radius;
-
         //Replicates the box collider of the car model
         //and disables from the car.
         boxCollider = GetComponent<BoxCollider>();
@@ -73,37 +56,43 @@ public class PlayerController : MonoBehaviour
         carData.CarCollider.enabled = false;
     }
 
+    private void Update()
+    {
+        UpdateVisuals();
+    }
+
     private void FixedUpdate()
     {
         if (carData)
         {
-            if ((isAccelerating) && (CurrentSpeed() < carData.MaxSpeed)) //Speed = Circumference * RPM
+            if ((isAccelerating) && (rb.velocity.z < carData.MaxSpeed))
             {
-                ApplyAcceleration(carData.MotorForce);
+                MoveCar(carData.MotorForce);
             }
 
             if (isBreaking)
             {
                 ApplyBreak(carData.BreakForce);
-            }
-
-            if (isReversing)
-            {
-                ApplyReversing(-carData.ReverseForce);
+                
+                if (rb.velocity.z <= 0) // Reversing the car.
+                {
+                    ApplyBreak(0);
+                    MoveCar(-carData.ReverseForce);
+                }
             }
 
             Steering();
-
-            UpdateVisuals();
         }
     }
-
-    private void ApplyAcceleration(float motorForce)
+    
+    void MoveCar(float motorForce)
     {
         carData.FrontLeftWC.motorTorque = motorForce;
         carData.FrontRightWC.motorTorque = motorForce;
+        carData.BackLeftWC.motorTorque = motorForce;
+        carData.BackRightWC.motorTorque = motorForce;
     }
-    private void ApplyBreak(float breakForce)
+    void ApplyBreak(float breakForce)
     {
         carData.FrontLeftWC.brakeTorque = breakForce;
         carData.FrontRightWC.brakeTorque = breakForce;
@@ -111,13 +100,6 @@ public class PlayerController : MonoBehaviour
         carData.BackRightWC.brakeTorque = breakForce;
     }
 
-    void ApplyReversing(float reverseForce)
-    {
-        carData.FrontLeftWC.motorTorque = reverseForce;
-        carData.FrontRightWC.motorTorque = reverseForce;
-        carData.BackLeftWC.motorTorque = reverseForce;
-        carData.BackRightWC.motorTorque = reverseForce;
-    }
     void Steering()
     {
         currentSteerAngle = carData.MaxSteerAngle * Mathf.Atan2(steerDirection.x, steerDirection.y);
@@ -161,41 +143,16 @@ public class PlayerController : MonoBehaviour
         // Stop Accelerating the Car.
         if (!isAccelerating)
         {
-            ApplyAcceleration(0);
+            MoveCar(0);
         }
     }
 
-    // Handles breaking or reversing according to the button press and speed of the car.
     void Breaking(bool val)
     {
-        if (val)
+        isBreaking = val;
+        if (!isBreaking)
         {
-            if (CurrentSpeed() > 0)
-            {
-                isBreaking = true;
-            }
-            else if (CurrentSpeed() <= 0)
-            {
-                isReversing = true;
-            }
+            MoveCar(0);
         }
-        else if (!val)
-        {
-            if (isBreaking)
-            {
-                isBreaking = false;
-                ApplyBreak(0);
-            }
-            else if (isReversing)
-            {
-                isReversing = false;
-                ApplyReversing(0);
-            }
-        }
-    }
-    
-    float CurrentSpeed()
-    {
-        return 2 * Mathf.PI * wheelRadius * carData.BackLeftWC.rpm;
     }
 }
