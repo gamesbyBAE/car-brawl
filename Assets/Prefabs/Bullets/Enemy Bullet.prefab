@@ -128,3 +128,5 @@ MonoBehaviour:
   lifeTime: 3
   targetTag: {fileID: 11400000, guid: 09910c70edf4cef43abdbc70c316b2f1, type: 2}
   usedBullet: {fileID: 11400000, guid: ea3c53c2cd1961340ba2a659f3c573a0, type: 2}
+  pointOfContactEvent: {fileID: 11400000, guid: a99978e4cc7348445a8f40ed6073178c,
+    type: 2}

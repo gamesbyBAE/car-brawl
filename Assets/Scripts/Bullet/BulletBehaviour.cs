@@ -9,7 +9,7 @@ public class BulletBehaviour : MonoBehaviour
 
     [Header("Events to Raise")]
     [SerializeField] GameObjectEventChannelSO usedBullet = default; //To put back it in the pool.
-
+    [SerializeField] Vector3EventChannelSO pointOfContactEvent = default;
     public int Damage { get; set; }
     private void OnEnable()
     {
@@ -20,6 +20,7 @@ public class BulletBehaviour : MonoBehaviour
         if (collision.gameObject.CompareTag(targetTag.StringValue()))
         {
             collision.gameObject.GetComponent<HP>().ChangeHP(-Damage);
+            pointOfContactEvent.RaiseEvent(this.gameObject.transform.position);
         }
         DisableBullet();
     }

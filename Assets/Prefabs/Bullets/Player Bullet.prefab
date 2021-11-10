@@ -130,4 +130,6 @@ MonoBehaviour:
   lifeTime: 3
   targetTag: {fileID: 11400000, guid: 4dc734a8d0c629d40a9f097525144328, type: 2}
   usedBullet: {fileID: 11400000, guid: 0f1d8d072347d8042a47261808f243bf, type: 2}
+  pointOfContactEvent: {fileID: 11400000, guid: a99978e4cc7348445a8f40ed6073178c,
+    type: 2}
   playerTag: {fileID: 11400000, guid: 09910c70edf4cef43abdbc70c316b2f1, type: 2}
