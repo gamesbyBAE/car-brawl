@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Events to Raise")]
     [SerializeField] IntEventChannelSO carsListIndex = default;
+    [SerializeField] IntEventChannelSO carMaxHPEvent = default;
     
     [Header("Events to Subscribe")]
     [SerializeField] Vector2EventChannelSO directionValueEvent = default;
@@ -43,8 +44,9 @@ public class PlayerController : MonoBehaviour
     void InitialiseValues(int val)
     {
         GameObject carGO = Instantiate(carsList.GameObjectList()[val], transform);
-        carGO.SetActive(true);
         carData = carGO.GetComponent<CarData>();
+        carGO.SetActive(true);
+        carMaxHPEvent.RaiseEvent(carData.CarMaxHP);
 
         rb = GetComponent<Rigidbody>();
         rb.mass = carData.Mass;
