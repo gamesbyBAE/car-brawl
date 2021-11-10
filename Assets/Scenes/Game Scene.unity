@@ -526,6 +526,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   carsList: {fileID: 11400000, guid: cb491f5cfee39fc4cb264094b6429e4a, type: 2}
   carsListIndex: {fileID: 11400000, guid: d4d4f57cc0cc3b949888e7861efd3d26, type: 2}
+  carMaxHPEvent: {fileID: 11400000, guid: b099f832ce37e9f45a4f0a1cf5f1fab1, type: 2}
   directionValueEvent: {fileID: 11400000, guid: b714b996aece2e64a9c3539497b12e2d,
     type: 2}
   isBreakingValueEvent: {fileID: 11400000, guid: 56c0ba4ee8f2ca14f903ba7dadf1c078,
@@ -3075,7 +3076,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 758123974}
-  m_LocalRotation: {x: 0.3250062, y: -0.00000001627228, z: 0.00000000559218, w: 0.9457119}
+  m_LocalRotation: {x: 0.3250062, y: 0.000000016272278, z: -0.0000000055921796, w: 0.9457119}
   m_LocalPosition: {x: 0, y: 5.97, z: -7.66}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
@@ -3831,7 +3832,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
-  m_LocalRotation: {x: 0.3250062, y: -0.00000001627228, z: 0.00000000559218, w: 0.9457119}
+  m_LocalRotation: {x: 0.3250062, y: 0.000000016272278, z: -0.0000000055921796, w: 0.9457119}
   m_LocalPosition: {x: 0, y: 5.97, z: -7.66}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
