@@ -73,6 +73,10 @@ public class PlayerController : MonoBehaviour
             {
                 MoveCar(carData.MotorForce);
             }
+            else if (!isAccelerating)
+            {
+                MoveCar(0);
+            }
 
             if (isBreaking)
             {
@@ -83,6 +87,10 @@ public class PlayerController : MonoBehaviour
                     ApplyBreak(0);
                     MoveCar(-carData.ReverseForce);
                 }
+            }
+            else if (!isBreaking)
+            {
+                ApplyBreak(0);
             }
 
             Steering();
@@ -145,18 +153,18 @@ public class PlayerController : MonoBehaviour
         isAccelerating = val;
 
         // Stop Accelerating the Car.
-        if (!isAccelerating)
+        /*if (!isAccelerating)
         {
             MoveCar(0);
-        }
+        }*/
     }
 
     void Breaking(bool val)
     {
         isBreaking = val;
-        if (!isBreaking)
+        /*if (!isBreaking)
         {
             MoveCar(0);
-        }
+        }*/
     }
 }
